@@ -22,6 +22,9 @@ const blog = defineCollection({
 const work = defineCollection({
   type: "content",
   schema: z.object({
+    title: z.string().optional(),
+    summary: z.string().optional(),
+    featured: z.boolean().optional(),
     company: z.string(),
     role: z.string(),
     dateStart: z.coerce.date(),

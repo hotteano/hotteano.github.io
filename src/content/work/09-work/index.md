@@ -1,4 +1,7 @@
 ---
+title: "Regularization for Vision-Language-Action Models"
+summary: "Investigating regularization in VLA training to improve learned policy behavior and robustness through principled motivation and empirical evaluation."
+featured: true
 company: "Individual Researcher"
 role: "First Author"
 dateStart: "07/01/2026"

@@ -1,4 +1,7 @@
 ---
+title: "Runtime Analysis of Genetic Programming"
+summary: "Analyzing runtime and generalisation in genetic programming and randomised search heuristics at the SUSTech Theory of AI Lab."
+featured: true
 company: "SUSTech Theory of AI Lab"
 role: "Undergraduate Researcher"
 dateStart: "03/01/2026"

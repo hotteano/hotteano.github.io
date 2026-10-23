@@ -1,4 +1,6 @@
 ---
+title: "Isometry and Training Dynamics in Neural Networks"
+summary: "Investigating the training behavior of a special neural network structure through staged experiments on isometry and network design."
 company: "Individual Researcher"
 role: "Co-First Author"
 dateStart: "01/08/2026"

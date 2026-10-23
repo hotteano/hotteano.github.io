@@ -1,4 +1,6 @@
 ---
+title: "Efficient Self-Play RLVR for LLMs"
+summary: "Exploring efficient self-play reinforcement learning with verifiable rewards for LLM post-training."
 company: "Individual Researcher"
 role: "Second Author"
 dateStart: "01/08/2026"

@@ -1,377 +1,223 @@
 ---
 import { getCollection } from "astro:content";
+import { Image } from "astro:assets";
 import Container from "@components/Container.astro";
 import PageLayout from "@layouts/PageLayout.astro";
 import ArrowCard from "@components/ArrowCard.astro";
-import Typewriter from "@components/Typewriter.astro";
-import ParticleBackground from "@components/ParticleBackground.astro";
-import ScrambleText from "@components/ScrambleText.astro";
-import ProfileCard from "@components/ProfileCard.astro";
-import TagCloud from "@components/TagCloud.astro";
-import Calendar from "@components/Calendar.astro";
 import GlassCard from "@components/GlassCard.astro";
-import { dateRange, venueBadge } from "@lib/utils";
 import { SITE, HOME, SOCIALS } from "@consts";
-import { Image } from "astro:assets";
-import heroImage from "../assets/hero.webp";
+import sustechMark from "../assets/soci.png";
 
-const allBlog = (await getCollection("blog"))
-  .filter(post => !post.data.draft)
-  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const allWork = (await getCollection("work"))
+  .sort((a, b) => b.data.dateStart.valueOf() - a.data.dateStart.valueOf() || a.slug.localeCompare(b.slug));
+const featuredWork = allWork.filter(entry => entry.data.featured);
+const research = (featuredWork.length ? featuredWork : allWork).slice(0, SITE.NUM_WORKS_ON_HOMEPAGE);
+const preprintCount = allWork.filter(entry => entry.data.paperURL).length;
 
-const finalReviewBlog = allBlog.filter(post => post.data.column === "期末复习");
-const nonInvestmentBlog = allBlog.filter(post => post.data.series !== "黄金投资日报" && post.data.column !== "期末复习");
-const investmentBlog = allBlog.filter(post => post.data.series === "黄金投资日报");
+const projects = (await getCollection("projects"))
+  .filter(entry => !entry.data.draft)
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, SITE.NUM_PROJECTS_ON_HOMEPAGE);
 
-const blog = nonInvestmentBlog.slice(0, SITE.NUM_POSTS_ON_HOMEPAGE);
-const marketNotes = investmentBlog.slice(0, 2);
-const finalReviews = finalReviewBlog.slice(0, 3);
+const posts = (await getCollection("blog"))
+  .filter(entry => !entry.data.draft && entry.data.column !== "投资" && entry.data.column !== "期末复习" && entry.data.series !== "黄金投资日报")
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, SITE.NUM_POSTS_ON_HOMEPAGE);
 
-const allProjects = (await getCollection("projects"))
-  .filter(project => !project.data.draft)
-  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const academicLinks = ["google scholar", "ORCID", "github"]
+  .map(name => SOCIALS.find(social => social.NAME === name))
+  .filter((social): social is (typeof SOCIALS)[number] => Boolean(social));
+const socialNames: Record<string, string> = { github: "GitHub", "google scholar": "Google Scholar", "twitter-x": "X", zhihu: "Zhihu", bilibili: "Bilibili" };
+const socialLabel = (name: string) => socialNames[name] ?? name;
 
-const projects = allProjects.slice(0,SITE.NUM_PROJECTS_ON_HOMEPAGE);
+const interests = [
+  { number: "01", title: "Learning & optimization theory", description: "Optimization for deep learning, genetic programming, and the theoretical foundations of learning." },
+  { number: "02", title: "Reinforcement & robot learning", description: "Risk-sensitive reinforcement learning, differentiable simulation, and vision-language-action models." },
+  { number: "03", title: "Agent systems & context", description: "Context engineering for language models, retrieval and reranking, and reproducible evaluation." },
+];
 
-const allwork = (await getCollection("work"))
-  .sort((a, b) => new Date(b.data.dateStart).valueOf() - new Date(a.data.dateStart).valueOf())
-  .slice(0,SITE.NUM_WORKS_ON_HOMEPAGE);
-
-const work = await Promise.all(
-  allwork.map(async (item) => {
-    const { Content } = await item.render();
-    return { ...item, Content };
-  })
-);
-
+const notebooks = [
+  { title: "学习笔记", description: "计算机科学与数学", href: "/blog/column/学习笔记" },
+  { title: "期末复习", description: "按课程整理的复习资料", href: "/blog/column/期末复习" },
+  { title: "投资笔记", description: "市场观察与投资记录", href: "/blog/column/投资" },
+];
 ---
 
 <PageLayout title={HOME.TITLE} description={HOME.DESCRIPTION}>
-  <ParticleBackground />
   <Container>
-    <!-- Hero Section with Typewriter -->
-    <section class="min-h-[40vh] flex flex-col justify-center mb-16">
-      <div class="space-y-6">
-        <!-- Hero Image -->
-        <div class="animate w-full max-w-3xl mx-auto mb-8">
-          <div class="group relative">
-            {/* Ambient gradient glow */}
-            <div
-              class="absolute -inset-3 rounded-3xl bg-gradient-to-r from-blue-500/25 via-purple-500/25 to-pink-500/25 blur-2xl opacity-60 dark:opacity-40 group-hover:opacity-90 dark:group-hover:opacity-60 transition-opacity duration-500 pointer-events-none"
-              aria-hidden="true"
-            ></div>
-            <div class="relative rounded-2xl overflow-hidden ring-1 ring-black/10 dark:ring-white/15 shadow-xl hover:shadow-2xl transition-shadow duration-300">
-              <Image 
-                src={heroImage} 
-                alt="Schedule February"
-                class="w-full h-auto object-cover"
-                width={1200}
-                height={600}
-                loading="eager"
-                decoding="async"
-                fetchpriority="high"
-              />
-            </div>
-          </div>
-        </div>
-        
-        <div class="animate">
-          <span class="badge-tech">
-            👋 Welcome to my Blog.
-          </span>
-        </div>
-        
-        <h1 class="animate animate-delay-100 text-4xl md:text-6xl font-bold text-black dark:text-white leading-tight">
-          Hi, I'm <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-500 to-purple-600 animate-gradient">Yanqiao Chen</span>
-        </h1>
-        
-        <div class="animate animate-delay-200 text-xl md:text-2xl text-black/60 dark:text-white/60 h-8">
-          <Typewriter text="Symbol · Language · Theory" speed={80} />
-        </div>
-        
-        <p class="animate animate-delay-300 text-lg text-black/50 dark:text-white/50 max-w-2xl leading-relaxed">
-           This is my blog for my technical notes, project updates and publications.
-        </p>
-        
-        <div class="animate animate-delay-400 flex flex-wrap gap-4 pt-4">
-          <a href="/blog" class="btn-glass-primary magnetic-btn">
-            Read My Blogs
-            <svg xmlns="http://www.w3.org/2000/svg" class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M5 12h14M12 5l7 7-7 7"/>
-            </svg>
-          </a>
-          <a href="/projects" class="btn-glass magnetic-btn">
-            See My Projects
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <div class="grid grid-cols-1 xl:grid-cols-[1fr_280px] gap-12 relative z-10">
-      <!-- Main Content -->
-      <div class="space-y-16">
-      <!-- Featured Section with Glass Cards -->
-      <section class="animate grid md:grid-cols-2 gap-6 items-start">
-        <GlassCard glow padding="p-5 sm:p-6" class="md:col-span-2">
-          <div class="flex items-start gap-3 sm:gap-4">
-            <div class="text-4xl animate-float flex-shrink-0">🎯</div>
-            <div class="min-w-0 w-full">
-              <h3 class="text-xl font-bold text-black dark:text-white mb-2">
-                <ScrambleText text="Research Focus" />
-              </h3>
-              <p class="text-black/75 dark:text-white/80 text-sm leading-relaxed break-words">
-                Context Engineering and Reinforcement Learning. Apart from that, I am also interested in the scaling optimization method design and the theoretical aspects of deep learning and the interpretability of large language models. 
-              </p>
-            </div>
-          </div>
-        </GlassCard>
-
-        <a href="/blog/column/期末复习" class="block group h-full">
-          <GlassCard class="h-full" glow>
-            <div class="text-center">
-              <div class="text-4xl mb-3 animate-pulse-glow group-hover:scale-110 transition-transform duration-300">🎓</div>
-              <div class="text-lg font-bold text-black dark:text-white mb-1">Final Review</div>
-              <div class="text-sm text-black/65 dark:text-white/75">期末复习专栏</div>
-            </div>
-          </GlassCard>
-        </a>
-        
-        <a href="/blog/columns" class="block group h-full">
-          <GlassCard class="h-full">
-            <div class="text-center">
-              <div class="text-4xl mb-3 animate-pulse-glow group-hover:scale-110 transition-transform duration-300">📂</div>
-              <div class="text-lg font-bold text-black dark:text-white mb-1">Browse Columns</div>
-              <div class="text-sm text-black/65 dark:text-white/75">按专栏浏览笔记</div>
-            </div>
-          </GlassCard>
-        </a>
-      </section>
-
-      <!-- Latest Posts -->
-      <section class="animate space-y-6">
-        <div class="flex flex-wrap gap-y-2 items-center justify-between">
-          <h2 class="section-title flex items-center gap-2">
-            <span class="animate-float inline-block">📝</span>
-            What's New?
-          </h2>
-          <a href="/blog" class="btn-glass text-xs py-1.5">
-            View All →
-          </a>
-        </div>
-        <ul class="flex flex-col gap-4 w-full">
-          {blog.map((post, index) => (
-            <li class={`animate animate-delay-${(index + 1) * 100} w-full overflow-hidden`}>
-              <ArrowCard entry={post} />
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <!-- Final Reviews -->
-      {finalReviews.length > 0 && (
-        <section class="animate space-y-6">
-          <div class="flex flex-wrap gap-y-2 items-center justify-between">
-            <h2 class="section-title flex items-center gap-2">
-              <span class="animate-float inline-block" style="animation-delay: 0.3s;">🎓</span>
-              Final Reviews
-            </h2>
-            <a href="/blog/column/期末复习" class="btn-glass text-xs py-1.5">
-              View All →
-            </a>
-          </div>
-          <ul class="flex flex-col gap-4 w-full">
-            {finalReviews.map((post, index) => (
-              <li class={`animate animate-delay-${(index + 1) * 100} w-full overflow-hidden`}>
-                <ArrowCard entry={post} />
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
-
-      <!-- Market Notes -->
-      {marketNotes.length > 0 && (
-        <section class="animate space-y-6">
-          <div class="flex flex-wrap gap-y-2 items-center justify-between">
-            <h2 class="section-title flex items-center gap-2">
-              <span class="animate-float inline-block" style="animation-delay: 0.7s;">📈</span>
-              Market Notes
-            </h2>
-            <a href="/blog/column/投资" class="btn-glass text-xs py-1.5">
-              View All →
-            </a>
-          </div>
-          <ul class="flex flex-col gap-4 w-full">
-            {marketNotes.map((post, index) => (
-              <li class={`animate animate-delay-${(index + 1) * 100} w-full overflow-hidden`}>
-                <ArrowCard entry={post} />
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
-
-      <!-- Work Experience -->
-      <section class="animate space-y-6">
-        <div class="flex flex-wrap gap-y-2 items-center justify-between">
-          <h2 class="section-title flex items-center gap-2">
-            <span class="animate-float inline-block" style="animation-delay: 0.5s;">💼</span>
-            My Work in Research
-          </h2>
-          <a href="/work" class="btn-glass text-xs py-1.5">
-            View All →
-          </a>
-        </div>
-        <div class="grid gap-6">
-          {work.map((entry, index) => (
-            <GlassCard glow class={`animate hover-lift ${index % 2 === 0 ? 'animate-slide-left' : 'animate-slide-right'}`} style={`animation-delay: ${index * 100}ms`} padding="p-6 md:p-8">
-              <div class="flex flex-wrap gap-2 items-center text-sm mb-3">
-                <span class="badge-tech">
-                  {dateRange(entry.data.dateStart, entry.data.dateEnd)}
-                </span>
-                {entry.data.venue && (
-                  <span class={`badge-tech ${venueBadge(entry.data.venue)}`}>
-                    {entry.data.venue}
-                  </span>
-                )}
-                {entry.data.status && (
-                  <span class="badge-tech">
-                    {entry.data.status}
-                  </span>
-                )}
-              </div>
-              <h3 class="text-lg font-bold text-black dark:text-white mb-1 text-gradient-subtle">
-                {entry.data.company}
-              </h3>
-              <p class="text-sm text-black/60 dark:text-white/70 mb-4">{entry.data.role}</p>
-              <article class="prose-sm">
-                <entry.Content />
-              </article>
-            </GlassCard>
-          ))}
-        </div>
-      </section>
-
-      <!-- Recent Projects -->
-      <section class="animate space-y-6">
-        <div class="flex flex-wrap gap-y-2 items-center justify-between">
-          <h2 class="section-title flex items-center gap-2">
-            <span class="animate-float inline-block" style="animation-delay: 1s;">🚀</span>
-            Recently, I am working on...
-          </h2>
-          <a href="/projects" class="btn-glass text-xs py-1.5">
-            View All →
-          </a>
-        </div>
-        <ul class="grid md:grid-cols-2 gap-4 w-full">
-          {projects.map((project, index) => (
-            <li class={`animate animate-scale-in min-w-0 overflow-hidden`} style={`animation-delay: ${index * 150}ms`}>
-              <ArrowCard entry={project} />
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <!-- Connect Section -->
-      <section class="animate space-y-6">
-        <h2 class="section-title flex items-center gap-2">
-          <span class="animate-float inline-block" style="animation-delay: 1.5s;">🤝</span>
-          Keep in Touch...
-        </h2>
-        <GlassCard glow padding="p-6 md:p-8">
-          <p class="text-lg mb-6 text-black/65 dark:text-white/75">
-            Feel Free to Contact Me via: 👇
+    <div class="homepage relative z-10 space-y-16 sm:space-y-20">
+      <section aria-labelledby="intro-title" class="hero-grid pt-6 sm:pt-10">
+        <div class="min-w-0">
+          <p class="eyebrow mb-5">SUSTech · Turing Class</p>
+          <h1 id="intro-title" class="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-black dark:text-white leading-[1.12]">
+            Yanqiao <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-purple-600 dark:from-blue-400 dark:to-purple-400">Chen</span>
+          </h1>
+          <p class="mt-4 text-lg sm:text-xl font-medium text-black/75 dark:text-white/85">Learning, reasoning, and decision-making.</p>
+          <p class="mt-5 max-w-xl text-base leading-relaxed text-black/65 dark:text-white/75">
+            I am an undergraduate in Computer Science and Engineering at Southern University of Science and Technology.
+            My research interests span learning theory, reinforcement learning, and agent systems.
           </p>
-          <div class="flex flex-wrap gap-3">
-            {SOCIALS.map((SOCIAL, index) => (
-              <a 
-                href={SOCIAL.HREF} 
-                target="_blank" 
-                rel="noopener noreferrer"
-                class="btn-glass magnetic-btn"
-                style={`animation-delay: ${index * 50}ms`}
-              >
-                <span class="capitalize">{SOCIAL.NAME}</span>
-                <svg xmlns="http://www.w3.org/2000/svg" class="size-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/>
-                </svg>
+          <div class="mt-7 flex flex-wrap gap-3">
+            <a href="#research" class="btn-glass-primary">Explore my research <span aria-hidden="true">↗</span></a>
+            <a href="/about" class="btn-glass">About me <span aria-hidden="true">→</span></a>
+          </div>
+          <div class="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3 text-sm">
+            <a href={`mailto:${SITE.EMAIL}`} class="text-link">Email</a>
+            {academicLinks.map(social => (
+              <a href={social.HREF} target="_blank" rel="noopener noreferrer" class="text-link">
+                {socialLabel(social.NAME)} <span aria-hidden="true">↗</span>
               </a>
             ))}
-            <a 
-              href={`mailto:${SITE.EMAIL}`}
-              class="btn-glass-primary magnetic-btn"
-            >
-              <span>Email</span>
-              <svg xmlns="http://www.w3.org/2000/svg" class="size-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
-                <polyline points="22,6 12,13 2,6"/>
-              </svg>
+          </div>
+        </div>
+
+        <aside aria-label="Research profile" class="profile-panel">
+          <div class="flex items-center gap-3">
+            <Image src={sustechMark} alt="SUSTech" width={52} height={52} class="h-[52px] w-[52px] rounded-xl bg-white p-1.5" loading="eager" />
+            <div>
+              <p class="font-semibold text-black dark:text-white">Turing Class</p>
+              <p class="text-xs text-black/60 dark:text-white/65 mt-1">Computer Science & Engineering</p>
+            </div>
+          </div>
+          <div class="my-6 h-px bg-black/10 dark:bg-white/10"></div>
+          <p class="eyebrow mb-3">Research in focus</p>
+          <p class="text-sm leading-relaxed text-black/70 dark:text-white/80">From theoretical analysis to reproducible experiments in learning and AI.</p>
+          <div class="mt-6 grid grid-cols-2 gap-3">
+            <a href="/work" class="stat-link">
+              <span class="block text-2xl font-semibold text-black dark:text-white">{allWork.length}</span>
+              <span class="text-xs">Research entries</span>
             </a>
+            <a href="/about#publications" class="stat-link">
+              <span class="block text-2xl font-semibold text-black dark:text-white">{preprintCount}</span>
+              <span class="text-xs">Preprints</span>
+            </a>
+          </div>
+        </aside>
+      </section>
+
+      <section aria-labelledby="interests-title" class="border-y border-black/10 dark:border-white/10 py-7 sm:py-8">
+        <h2 id="interests-title" class="eyebrow mb-6">Research interests</h2>
+        <div class="grid gap-7 md:grid-cols-3 md:gap-8">
+          {interests.map(interest => (
+            <div>
+              <span class="text-xs font-mono text-blue-600 dark:text-blue-400">{interest.number}</span>
+              <h3 class="mt-2 text-base font-semibold text-black dark:text-white">{interest.title}</h3>
+              <p class="mt-2 text-sm leading-relaxed text-black/65 dark:text-white/70">{interest.description}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {research.length > 0 && (
+        <section id="research" aria-labelledby="research-title" class="scroll-mt-28 space-y-6">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow mb-2">Theory & practice</p>
+              <h2 id="research-title" class="section-title">Selected research</h2>
+              <p class="section-description">Preprints and ongoing work, with my role and contributions.</p>
+            </div>
+            <a href="/work" class="text-link shrink-0 text-sm">All research <span aria-hidden="true">→</span></a>
+          </div>
+          <ul class="grid gap-5 md:grid-cols-2">
+            {research.map(entry => (
+              <li class="research-card flex min-w-0 flex-col rounded-2xl border border-black/10 dark:border-white/15 bg-white/55 dark:bg-white/[0.04] p-6 sm:p-7">
+                <div class="flex flex-wrap gap-2 text-xs mb-4">
+                  <span class="rounded-full bg-blue-500/10 px-2.5 py-1 font-medium text-blue-700 dark:text-blue-300">{entry.data.role}</span>
+                  {entry.data.status && <span class="rounded-full border border-black/10 dark:border-white/15 px-2.5 py-1">{entry.data.status}</span>}
+                </div>
+                <h3 class="text-xl font-semibold leading-snug tracking-tight text-black dark:text-white">
+                  <a href={`/work#research-${entry.slug}`} class="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">{entry.data.title ?? entry.data.company}</a>
+                </h3>
+                <p class="mt-2 text-xs text-black/55 dark:text-white/60">{entry.data.company}</p>
+                <p class="mt-4 text-sm leading-relaxed text-black/70 dark:text-white/75">{entry.data.summary}</p>
+                {entry.data.contribution && <p class="mt-4 text-xs leading-relaxed"><span class="font-semibold text-black/80 dark:text-white/85">My contribution:</span> {entry.data.contribution}</p>}
+                <div class="mt-auto pt-5">
+                  <div class="flex flex-wrap gap-2 text-xs text-black/60 dark:text-white/65">
+                    {entry.data.tags?.slice(0, 2).map(tag => <span class="rounded-md bg-black/[0.04] dark:bg-white/[0.07] px-2 py-1">{tag}</span>)}
+                  </div>
+                  <div class="mt-5 flex flex-wrap gap-x-5 gap-y-3 border-t border-black/10 dark:border-white/10 pt-4 text-sm">
+                    {entry.data.paperURL && <a href={entry.data.paperURL} target="_blank" rel="noopener noreferrer" class="font-medium text-blue-700 dark:text-blue-300">Read preprint <span aria-hidden="true">↗</span></a>}
+                    <a href={`/work#research-${entry.slug}`} class="text-link" aria-label={`Research details: ${entry.data.title ?? entry.data.company}`}>Research details <span aria-hidden="true">→</span></a>
+                  </div>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {projects.length > 0 && (
+        <section id="projects" aria-labelledby="projects-title" class="scroll-mt-28 space-y-6">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow mb-2">Building & exploring</p>
+              <h2 id="projects-title" class="section-title">Recent projects</h2>
+              <p class="section-description">Tools, systems, and ideas put into practice.</p>
+            </div>
+            <a href="/projects" class="text-link shrink-0 text-sm">All projects <span aria-hidden="true">→</span></a>
+          </div>
+          <ul class="grid gap-4">
+            {projects.map(project => <li class="min-w-0"><ArrowCard entry={project} /></li>)}
+          </ul>
+        </section>
+      )}
+
+      <section id="writing" aria-labelledby="writing-title" class="scroll-mt-28 space-y-6">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow mb-2">Notes along the way</p>
+            <h2 id="writing-title" class="section-title">Writing & notes</h2>
+            <p class="section-description">Technical notes, reading, and things I am learning.</p>
+          </div>
+          <a href="/blog" class="text-link shrink-0 text-sm">All posts <span aria-hidden="true">→</span></a>
+        </div>
+        {posts.length > 0 && <ul class="grid gap-4">{posts.map(post => <li class="min-w-0"><ArrowCard entry={post} showMeta /></li>)}</ul>}
+        <div class="grid gap-3 sm:grid-cols-3" lang="zh-CN">
+          {notebooks.map(notebook => (
+            <a href={notebook.href} class="notebook-link">
+              <span class="flex items-center justify-between gap-3 text-sm font-medium text-black/80 dark:text-white/85">{notebook.title}<span aria-hidden="true">↗</span></span>
+              <span class="mt-1 block text-xs text-black/55 dark:text-white/60">{notebook.description}</span>
+            </a>
+          ))}
+        </div>
+        <div class="flex flex-wrap gap-5 text-sm">
+          <a href="/blog/columns" class="text-link">Browse columns <span aria-hidden="true">→</span></a>
+          <a href="/blog/archive" class="text-link">Archive <span aria-hidden="true">→</span></a>
+          <a href="/blog/tags" class="text-link">Tags <span aria-hidden="true">→</span></a>
+        </div>
+      </section>
+
+      <section aria-labelledby="contact-title">
+        <GlassCard hover={false} shine={false} padding="p-6 sm:p-8">
+          <div class="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <h2 id="contact-title" class="text-2xl font-semibold text-black dark:text-white">Let's connect</h2>
+              <p class="mt-2 text-sm text-black/65 dark:text-white/75">For research conversations, collaborations, or a shared idea.</p>
+              <a href={`mailto:${SITE.EMAIL}`} class="text-link mt-3 inline-block text-sm break-all">{SITE.EMAIL}</a>
+            </div>
+            <a href={`mailto:${SITE.EMAIL}`} class="btn-glass-primary self-start shrink-0 sm:self-center">Get in touch <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="mt-6 flex flex-wrap gap-x-5 gap-y-3 border-t border-black/10 dark:border-white/10 pt-5 text-xs">
+            {SOCIALS.map(social => <a href={social.HREF} target="_blank" rel="noopener noreferrer" class="text-link">{socialLabel(social.NAME)}</a>)}
           </div>
         </GlassCard>
       </section>
-      </div>
-      
-      <!-- Sidebar -->
-      <aside class="hidden xl:block">
-        <div class="sticky top-24 space-y-10 pb-8">
-          <ProfileCard postCount={allBlog.length} projectCount={allProjects.length} pubCount={allwork.length} />
-          <Calendar importantDates={[
-            { date: "2026-07-21", title: "AAAI 2027 Abstract", type: "deadline" },
-            { date: "2026-07-28", title: "AAAI 2027 Full Paper", type: "deadline" },
-            { date: "2026-07-31", title: "AAAI 2027 Supplementary", type: "deadline" },
-            { date: "2026-09-19", title: "ICLR 2027 Abstract", type: "deadline" },
-            { date: "2026-09-24", title: "ICLR 2027 Full Paper", type: "deadline" },
-            { date: "2026-12-02", title: "NeurIPS 2026", type: "event" }
-          ]} />
-          <TagCloud />
-          
-          <!-- Quick Links -->
-          <GlassCard>
-            <h3 class="text-sm font-bold text-black dark:text-white mb-4">Quick Links</h3>
-            <div class="flex flex-wrap gap-2">
-              <a href="/blog" class="badge-tech text-xs">Latest Posts</a>
-              <a href="/projects" class="badge-tech text-xs">Projects</a>
-              <a href="/about" class="badge-tech text-xs">About Me</a>
-              <a href="/work" class="badge-tech text-xs">Research</a>
-              <a href="/blog/columns" class="badge-tech text-xs">Columns</a>
-              <a href="/blog/tags" class="badge-tech text-xs">Tags</a>
-              <a href="/blog/archive" class="badge-tech text-xs">Archive</a>
-            </div>
-          </GlassCard>
-        </div>
-      </aside>
     </div>
   </Container>
 </PageLayout>
 
-<script>
-  // Magnetic button effect (rAF-throttled)
-  document.querySelectorAll('.magnetic-btn').forEach(btn => {
-    const el = btn as HTMLElement;
-    let rafId = 0;
-    let targetX = 0;
-    let targetY = 0;
-
-    const apply = () => {
-      rafId = 0;
-      el.style.transform = `translate(${targetX}px, ${targetY}px)`;
-    };
-
-    el.addEventListener('mousemove', (e: Event) => {
-      const rect = el.getBoundingClientRect();
-      const mouseEvent = e as MouseEvent;
-      targetX = (mouseEvent.clientX - rect.left - rect.width / 2) * 0.1;
-      targetY = (mouseEvent.clientY - rect.top - rect.height / 2) * 0.1;
-      if (!rafId) rafId = requestAnimationFrame(apply);
-    });
-
-    el.addEventListener('mouseleave', () => {
-      if (rafId) {
-        cancelAnimationFrame(rafId);
-        rafId = 0;
-      }
-      el.style.transform = 'translate(0, 0)';
-    });
-  });
-</script>
+<style>
+  .hero-grid { display: grid; gap: 2.5rem; align-items: center; }
+  .eyebrow { @apply text-xs font-semibold uppercase tracking-[0.16em] text-black/55 dark:text-white/60; }
+  .profile-panel { @apply rounded-2xl border border-black/10 dark:border-white/15 bg-white/50 dark:bg-white/[0.04] p-6; }
+  .stat-link { @apply rounded-xl p-2 -m-2 text-black/60 dark:text-white/70 transition-colors hover:bg-black/5 dark:hover:bg-white/5; }
+  .section-heading { @apply flex flex-wrap items-end justify-between gap-4; }
+  .section-description { @apply mt-2 text-sm leading-relaxed text-black/60 dark:text-white/70; }
+  .text-link { @apply text-black/70 dark:text-white/75 underline-offset-4 transition-colors hover:text-blue-700 dark:hover:text-blue-300 hover:underline; }
+  .notebook-link { @apply rounded-xl border border-black/10 dark:border-white/10 px-4 py-3 transition-colors hover:bg-white/60 dark:hover:bg-white/5; }
+  .research-card { transition: border-color 180ms ease, box-shadow 180ms ease; }
+  .research-card:hover { @apply border-blue-500/30 shadow-md; }
+  .homepage :global(a:focus-visible) { outline: 2px solid #3b82f6; outline-offset: 5px; border-radius: 4px; }
+  @media (min-width: 768px) { .hero-grid { grid-template-columns: minmax(0, 1fr) 280px; gap: 3rem; } }
+  @media (prefers-reduced-motion: reduce) { .homepage :global(*) { transition: none !important; animation: none !important; } }
+</style>

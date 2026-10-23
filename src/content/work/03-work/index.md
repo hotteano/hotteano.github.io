@@ -1,4 +1,6 @@
 ---
+title: "Small-Target Recognition in Challenging Visual Conditions"
+summary: "Improving detection and representation learning for low-resolution or weakly salient objects through model design and benchmark evaluation."
 company: "Individual Researcher"
 role: "Second Author"
 dateStart: "02/24/2026"

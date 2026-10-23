@@ -1,4 +1,6 @@
 ---
+title: "Policy Gradients through Hard Events"
+summary: "Studying expected policy gradients across hard events in differentiable simulation and model-based reinforcement learning using formal analysis and probabilistic inference."
 company: "Individual Researcher"
 role: "First Author"
 dateStart: "02/01/2026"

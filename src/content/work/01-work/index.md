@@ -1,6 +1,10 @@
 ---
+title: "Structured Context Design for LLMs"
+summary: "Studying how structured context design affects LLM reasoning and decision-making through reproducible empirical evaluation."
+featured: true
 company: "Individual Researcher"
 role: "Co-First Author"
+contribution: "Problem Formulation & Empirical Design"
 dateStart: "01/08/2026"
 dateEnd: "05/15/2026"
 status: "Under Review"

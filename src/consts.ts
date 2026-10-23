@@ -4,13 +4,13 @@ export const SITE: Site = {
   NAME: "Yanqiao Chen",
   EMAIL: "edwardchenyq@gmail.com",
   NUM_POSTS_ON_HOMEPAGE: 3,
-  NUM_WORKS_ON_HOMEPAGE: 2,
+  NUM_WORKS_ON_HOMEPAGE: 4,
   NUM_PROJECTS_ON_HOMEPAGE: 3,
 };
 
 export const HOME: Metadata = {
   TITLE: "Home",
-  DESCRIPTION: "Yanqiao Chen's Personal Blog",
+  DESCRIPTION: "Yanqiao Chen is an undergraduate in the SUSTech Turing Class, exploring learning theory, reinforcement learning, and agent systems.",
 };
 
 export const BLOG: Metadata = {
@@ -19,8 +19,8 @@ export const BLOG: Metadata = {
 };
 
 export const WORK: Metadata = {
-  TITLE: "Work",
-  DESCRIPTION: "My professional experience and career journey",
+  TITLE: "Research",
+  DESCRIPTION: "Research experience and ongoing work in learning theory, reinforcement learning, and agent systems.",
 };
 
 export const PROJECTS: Metadata = {
