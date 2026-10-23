@@ -14,11 +14,6 @@ const featuredWork = allWork.filter(entry => entry.data.featured);
 const research = (featuredWork.length ? featuredWork : allWork).slice(0, SITE.NUM_WORKS_ON_HOMEPAGE);
 const preprintCount = allWork.filter(entry => entry.data.paperURL).length;
 
-const projects = (await getCollection("projects"))
-  .filter(entry => !entry.data.draft)
-  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
-  .slice(0, SITE.NUM_PROJECTS_ON_HOMEPAGE);
-
 const posts = (await getCollection("blog"))
   .filter(entry => !entry.data.draft && entry.data.column !== "投资" && entry.data.column !== "期末复习" && entry.data.series !== "黄金投资日报")
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
@@ -142,22 +137,6 @@ const notebooks = [
                 </div>
               </li>
             ))}
-          </ul>
-        </section>
-      )}
-
-      {projects.length > 0 && (
-        <section id="projects" aria-labelledby="projects-title" class="scroll-mt-28 space-y-6">
-          <div class="section-heading">
-            <div>
-              <p class="eyebrow mb-2">Building & exploring</p>
-              <h2 id="projects-title" class="section-title">Recent projects</h2>
-              <p class="section-description">Tools, systems, and ideas put into practice.</p>
-            </div>
-            <a href="/projects" class="text-link shrink-0 text-sm">All projects <span aria-hidden="true">→</span></a>
-          </div>
-          <ul class="grid gap-4">
-            {projects.map(project => <li class="min-w-0"><ArrowCard entry={project} /></li>)}
           </ul>
         </section>
       )}

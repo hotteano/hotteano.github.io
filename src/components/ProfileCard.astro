@@ -5,11 +5,10 @@ import avatarImage from "../assets/soci.png";
 
 interface Props {
   postCount?: number;
-  projectCount?: number;
   pubCount?: number;
 }
 
-const { postCount = 0, projectCount = 0, pubCount = 0 } = Astro.props;
+const { postCount = 0, pubCount = 0 } = Astro.props;
 ---
 
 <div
@@ -54,7 +53,7 @@ const { postCount = 0, projectCount = 0, pubCount = 0 } = Astro.props;
     </p>
 
     <!-- Stats -->
-    <div class="grid grid-cols-3 gap-2 text-center">
+    <div class="grid grid-cols-2 gap-2 text-center">
       <div
         class="p-2 rounded-xl bg-white/10 dark:bg-white/5 border border-white/10 hover-lift transition-all"
       >
@@ -62,15 +61,6 @@ const { postCount = 0, projectCount = 0, pubCount = 0 } = Astro.props;
           {postCount}
         </div>
         <div class="text-[10px] text-black/40 dark:text-white/40">Posts</div>
-      </div>
-      <div
-        class="p-2 rounded-xl bg-white/10 dark:bg-white/5 border border-white/10 hover-lift transition-all"
-        style="animation-delay: 100ms;"
-      >
-        <div class="text-lg font-bold text-black dark:text-white">
-          {projectCount}
-        </div>
-        <div class="text-[10px] text-black/40 dark:text-white/40">Projects</div>
       </div>
       <div
         class="p-2 rounded-xl bg-white/10 dark:bg-white/5 border border-white/10 hover-lift transition-all"

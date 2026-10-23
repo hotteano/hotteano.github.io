@@ -21,7 +21,6 @@ const { post } = Astro.props;
 const { Content } = await post.render();
 
 const allBlog = (await getCollection("blog")).filter(p => !p.data.draft);
-const allProjects = (await getCollection("projects")).filter(p => !p.data.draft);
 const allwork = await getCollection("work");
 ---
 
@@ -112,7 +111,7 @@ const allwork = await getCollection("work");
       <!-- Sidebar -->
       <aside class="hidden xl:block ml-16 w-64 flex-shrink-0">
         <div class="sticky top-24 space-y-8 pb-8">
-          <ProfileCard postCount={allBlog.length} projectCount={allProjects.length} pubCount={allwork.length} />
+          <ProfileCard postCount={allBlog.length} pubCount={allwork.length} />
           <TableOfContents />
           <TagCloud />
         </div>
