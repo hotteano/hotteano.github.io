@@ -1,202 +1,1058 @@
 ---
-import { getCollection } from "astro:content";
-import { Image } from "astro:assets";
 import Container from "@components/Container.astro";
 import PageLayout from "@layouts/PageLayout.astro";
-import ArrowCard from "@components/ArrowCard.astro";
 import GlassCard from "@components/GlassCard.astro";
 import { SITE, HOME, SOCIALS } from "@consts";
-import sustechMark from "../assets/soci.png";
+import { Image } from "astro:assets";
+import { getCollection } from "astro:content";
+import avatarImage from "../assets/soci.png";
+import cppLogo from "../assets/cpp-logo-clipart-5.jpg";
+import javaLogo from "../assets/java.png";
+import pythonLogo from "../assets/hd-python-logo.png";
+import cLogo from "../assets/c-logo.png";
+import postgresLogo from "../assets/postgre.webp";
+import gitLogo from "../assets/git.png";
+import svLogo from "../assets/SystemVerilog-.png";
 
-const allWork = (await getCollection("work"))
-  .sort((a, b) => b.data.dateStart.valueOf() - a.data.dateStart.valueOf() || a.slug.localeCompare(b.slug));
-const featuredWork = allWork.filter(entry => entry.data.featured);
-const research = (featuredWork.length ? featuredWork : allWork).slice(0, SITE.NUM_WORKS_ON_HOMEPAGE);
-const preprintCount = allWork.filter(entry => entry.data.paperURL).length;
-
-const posts = (await getCollection("blog"))
-  .filter(entry => !entry.data.draft && entry.data.column !== "投资" && entry.data.column !== "期末复习" && entry.data.series !== "黄金投资日报")
-  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
-  .slice(0, SITE.NUM_POSTS_ON_HOMEPAGE);
-
-const academicLinks = ["google scholar", "ORCID", "github"]
-  .map(name => SOCIALS.find(social => social.NAME === name))
-  .filter((social): social is (typeof SOCIALS)[number] => Boolean(social));
-const socialNames: Record<string, string> = { github: "GitHub", "google scholar": "Google Scholar", "twitter-x": "X", zhihu: "Zhihu", bilibili: "Bilibili" };
-const socialLabel = (name: string) => socialNames[name] ?? name;
-
-const interests = [
-  { number: "01", title: "Learning & optimization theory", description: "Optimization for deep learning, genetic programming, and the theoretical foundations of learning." },
-  { number: "02", title: "Reinforcement & robot learning", description: "Risk-sensitive reinforcement learning, differentiable simulation, and vision-language-action models." },
-  { number: "03", title: "Agent systems & context", description: "Context engineering for language models, retrieval and reranking, and reproducible evaluation." },
+const sections = [
+  { id: "about-me", label: "About Me" },
+  { id: "education", label: "Education" },
+  { id: "research", label: "Research" },
+  { id: "skills", label: "Skills" },
+  { id: "publications", label: "Preprints" },
+  { id: "awards", label: "Awards" },
+  { id: "miscellaneous", label: "Miscellaneous" },
+  { id: "contact", label: "Contact" },
 ];
 
-const notebooks = [
-  { title: "学习笔记", description: "计算机科学与数学", href: "/blog/column/学习笔记" },
-  { title: "期末复习", description: "按课程整理的复习资料", href: "/blog/column/期末复习" },
-  { title: "投资笔记", description: "市场观察与投资记录", href: "/blog/column/投资" },
+const identityBadges = [
+  {
+    label: "Embodied AI",
+    color:
+      "from-rose-500/10 to-pink-500/10 text-rose-600 dark:text-rose-400 border-rose-500/20",
+  },
+  {
+    label: "Computational Learning Theory",
+    color:
+      "from-amber-500/10 to-orange-500/10 text-amber-600 dark:text-amber-400 border-amber-500/20",
+  },
+  {
+    label: "Reinforcement Learning",
+    color:
+      "from-emerald-500/10 to-green-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20",
+  },
+  {
+    label: "Agentic AI & Context Engineering",
+    color:
+      "from-sky-500/10 to-blue-500/10 text-sky-600 dark:text-sky-400 border-sky-500/20",
+  },
+];
+
+const education = [
+  {
+    period: "2021 - 2024",
+    role: "Middle School Student",
+    school: "Shenzhen Middle School",
+    description:
+      "Top Middle School in China, where I developed my interest in computer science and mathematics.",
+    dotClass: "bg-indigo-500 ring-indigo-500",
+    badgeClass: "bg-indigo-500/10 text-indigo-600 dark:text-indigo-400",
+  },
+  {
+    period: "2024 - 2028",
+    role: "Undergraduate",
+    school: "Southern University of Science and Technology",
+    description:
+      "Department of Computer Science and Engineering, Turing Class.",
+    dotClass: "bg-sky-500 ring-sky-500",
+    badgeClass: "bg-sky-500/10 text-sky-600 dark:text-sky-400",
+  },
+];
+
+const researchItems = [
+  {
+    title: "Research Interests",
+    period: "Present",
+    role: "Focus Areas",
+    description:
+      "My research focuses on the theoretical foundations of learning and optimization. Current interests include: (1) spectral optimizers and optimization theory for deep neural networks; (2) theoretical analysis of genetic programming, with emphasis on generalization and runtime bounds; (3) reinforcement learning and world action models; and (4) agent systems, particularly context engineering and its underlying theory.",
+    tags: [
+      "Optimization Theory",
+      "Genetic Programming",
+      "Reinforcement Learning",
+      "Agent Systems",
+      "Context Engineering",
+    ],
+  },
+  {
+    title: "SUSTech Theory of AI Lab",
+    period: "2026",
+    role: "Undergraduate Researcher",
+    description:
+      "Working on theoretical analysis of randomised search heuristics and genetic programming under the supervision of Prof. Pietro Simone Oliveto, in collaboration with Mingxuan Yin. A full paper is being prepared for AAAI 2027, with an extended journal version planned for a venue such as IEEE TEVC.",
+    tags: [
+      "Randomised Search Heuristics",
+      "Genetic Programming",
+      "Runtime Analysis",
+    ],
+  },
+  {
+    title: "University of Wisconsin-Madison",
+    period: "2027",
+    role: "Upcoming VISP",
+    description:
+      "Upcoming VISP at University of Wisconsin-Madison.",
+    tags: ["VISP"],
+  },
+];
+
+const skills = [
+  { name: "C++", logo: cppLogo, color: "from-yellow-400 to-orange-500" },
+  { name: "Java", logo: javaLogo, color: "from-blue-400 to-blue-600" },
+  { name: "Python", logo: pythonLogo, color: "from-cyan-400 to-blue-500" },
+  { name: "C", logo: cLogo, color: "from-green-400 to-green-600" },
+  { name: "PostgreSQL", logo: postgresLogo, color: "from-blue-400 to-yellow-400" },
+  { name: "LaTeX", color: "from-orange-400 to-red-500" },
+  { name: "SystemVerilog", logo: svLogo, color: "from-cyan-400 to-teal-500" },
+  { name: "Git", logo: gitLogo, color: "from-red-400 to-orange-500" },
+];
+
+const knowledgeGroups = [
+  {
+    category: "Mathematics",
+    items: [
+      "Linear Algebra",
+      "Stochastic Processes",
+      "Probability & Statistics",
+      "Combinatorics",
+      "Calculus",
+      "Optimization",
+      "Mathematical Logic",
+    ],
+  },
+  {
+    category: "Computer Science",
+    items: [
+      "Data Structures and Algorithms",
+      "Computer Networks",
+      "Database Systems",
+      "Theory of Computation",
+    ],
+  },
+  {
+    category: "AI & ML",
+    items: ["Machine Learning", "Deep Learning", "Reinforcement Learning"],
+  },
+];
+
+const preprints = (await getCollection("work", ({ data }) => Boolean(data.paperURL)))
+  .sort((a, b) => b.data.dateStart.getTime() - a.data.dateStart.getTime());
+
+const appointments = [
+  {
+    period: "2026 Fall",
+    role: "Teaching Assistant",
+    org: "Data Structures and Algorithms Analysis (H), SUSTech",
+    description:
+      "Grading assignments and exam papers, and leading problem-solving sessions.",
+  },
+  {
+    period: "2025 - Present",
+    role: "Vice President",
+    org: "SUSTech Theoretical Computer Science Society",
+    description:
+      "Organizing lectures, workshops, and the translation of Boaz Barak's introduction to TCS.",
+  },
+];
+
+const awards = [
+  {
+    icon: "🏆",
+    year: "2025",
+    title: "Star of Academic Excellence Scholarship",
+    desc: "Outstanding academic performance in the 2024 academic year.",
+  },
+  {
+    icon: "🏆",
+    year: "2025",
+    title: "Annual Outstanding Student Award",
+    desc: "Exceptional academic achievements and contributions to the university community.",
+  },
+  {
+    icon: "🥉",
+    year: "2024",
+    title: "Third Place in SUSTech Orientation Chess Tournament",
+    desc: "Competed against 64 participants.",
+  },
+];
+
+const courseGrades = [
+  { name: "Introduction to Computer Programming", grade: "A (95/100)" },
+  {
+    name: "Data Structures and Algorithms Analysis (Honor)",
+    grade: "A (95/100)",
+  },
+  { name: "Principles of Database (Honor)", grade: "A- (92/100)" },
+  { name: "Digital Logic", grade: "A- (90/100)" },
+  { name: "Computer Organization", grade: "A- (90/100)" },
+  { name: "Artificial Intelligence", grade: "A- (90/100)" },
+  { name: "Algorithm Design and Analysis", grade: "A (93/100)" },
+  { name: "Introduction to Theory of Computation", grade: "A (93/100)" },
+  { name: "Discrete Mathematics (Honor)", grade: "B (85/100)" },
+  { name: "Introduction to Mathematical Logic", grade: "B+ (89/100)" },
+  { name: "Calculus", grade: "A- (90/100)" },
+  { name: "College Physics", grade: "A- (90/100)" },
+];
+
+const interests = [
+  {
+    icon: "🧮",
+    title: "Mathematics",
+    desc: "I maintain a broad interest in discrete mathematics, probability, and theoretical computer science, which serve as the foundation for my research.",
+  },
+  {
+    icon: "🎾",
+    title: "Sports",
+    desc: "Tennis helps me maintain focus and strategic thinking outside of research.",
+  },
+  {
+    icon: "♟️",
+    title: "Chess",
+    desc: "Candidate Master title certified by the Chinese Chess Association; 3rd place in the 1st SUSTech Orientation Cup.",
+  },
+  {
+    icon: "🎵",
+    title: "Music",
+    desc: "Classical music and City-Pop; previously studied piano and passed ABRSM Grade 8, and currently exploring electric guitar.",
+  },
+];
+
+const funFacts = [
+  { label: "Location", value: "Shenzhen, Guangdong, China" },
+  { label: "Favorite Algorithm", value: "Euclidean Algorithm" },
+  {
+    label: "Favorite Open Problem",
+    value: "Karchmer-Raz-Wigderson Conjecture",
+  },
 ];
 ---
 
 <PageLayout title={HOME.TITLE} description={HOME.DESCRIPTION}>
   <Container>
-    <div class="homepage relative z-10 space-y-16 sm:space-y-20">
-      <section aria-labelledby="intro-title" class="hero-grid pt-6 sm:pt-10">
-        <div class="min-w-0">
-          <p class="eyebrow mb-5">SUSTech · Turing Class</p>
-          <h1 id="intro-title" class="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-black dark:text-white leading-[1.12]">
-            Yanqiao <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-purple-600 dark:from-blue-400 dark:to-purple-400">Chen</span>
-          </h1>
-          <p class="mt-4 text-lg sm:text-xl font-medium text-black/75 dark:text-white/85">Learning, reasoning, and decision-making.</p>
-          <p class="mt-5 max-w-xl text-base leading-relaxed text-black/65 dark:text-white/75">
-            I am an undergraduate in Computer Science and Engineering at Southern University of Science and Technology.
-            My research interests span learning theory, reinforcement learning, and agent systems.
-          </p>
-          <div class="mt-7 flex flex-wrap gap-3">
-            <a href="#research" class="btn-glass-primary">Explore my research <span aria-hidden="true">↗</span></a>
-            <a href="/about" class="btn-glass">About me <span aria-hidden="true">→</span></a>
-          </div>
-          <div class="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3 text-sm">
-            <a href={`mailto:${SITE.EMAIL}`} class="text-link">Email</a>
-            {academicLinks.map(social => (
-              <a href={social.HREF} target="_blank" rel="noopener noreferrer" class="text-link">
-                {socialLabel(social.NAME)} <span aria-hidden="true">↗</span>
-              </a>
-            ))}
-          </div>
-        </div>
+    <div class="grid grid-cols-1 xl:grid-cols-[1fr_280px] gap-12 relative">
+      <!-- Main Content -->
+      <div class="space-y-20">
+        <!-- Hero -->
+        <section id="about-me" class="space-y-6">
+          <div class="flex flex-col md:flex-row gap-8 items-start">
+            <div class="shrink-0">
+              <div
+                class="w-32 h-32 md:w-40 md:h-40 rounded-full bg-gradient-to-br from-blue-500 via-purple-500 to-pink-500 p-1 hover-lift overflow-hidden"
+              >
+                <Image
+                  src={avatarImage}
+                  alt={SITE.NAME}
+                  class="w-full h-full rounded-full object-cover"
+                  width={160}
+                  height={160}
+                  loading="eager"
+                />
+              </div>
+            </div>
 
-        <aside aria-label="Research profile" class="profile-panel">
-          <div class="flex items-center gap-3">
-            <Image src={sustechMark} alt="SUSTech" width={52} height={52} class="h-[52px] w-[52px] rounded-xl bg-white p-1.5" loading="eager" />
-            <div>
-              <p class="font-semibold text-black dark:text-white">Turing Class</p>
-              <p class="text-xs text-black/60 dark:text-white/65 mt-1">Computer Science & Engineering</p>
+            <div class="flex-1 space-y-4">
+              <h1
+                class="text-3xl md:text-4xl font-bold text-black dark:text-white"
+              >
+                {SITE.NAME}
+              </h1>
+
+              <p
+                class="text-lg text-black/60 dark:text-white/60 leading-relaxed"
+              >
+                Undergraduate student in the Turing Class, Department of
+                Computer Science and Engineering, Southern University of Science
+                and Technology (SUSTech). My research lies at the intersection
+                of optimization theory, machine learning, and artificial
+                intelligence.
+              </p>
+
+              <div class="flex flex-wrap gap-2">
+                {
+                  identityBadges.map((badge) => (
+                    <span
+                      class={`px-3 py-1.5 rounded-full text-sm font-medium border bg-gradient-to-r backdrop-blur-sm ${badge.color} hover:scale-105 transition-transform`}
+                    >
+                      {badge.label}
+                    </span>
+                  ))
+                }
+              </div>
+
+              <div class="flex flex-wrap gap-3 pt-2">
+                <a
+                  href={`mailto:${SITE.EMAIL}`}
+                  class="btn-glass-primary magnetic-btn"
+                >
+                  Get in Touch
+                </a>
+                <a
+                  href="/work"
+                  class="btn-glass magnetic-btn"
+                >
+                  View My Work
+                </a>
+              </div>
             </div>
           </div>
-          <div class="my-6 h-px bg-black/10 dark:bg-white/10"></div>
-          <p class="eyebrow mb-3">Research in focus</p>
-          <p class="text-sm leading-relaxed text-black/70 dark:text-white/80">From theoretical analysis to reproducible experiments in learning and AI.</p>
-          <div class="mt-6 grid grid-cols-2 gap-3">
-            <a href="/work" class="stat-link">
-              <span class="block text-2xl font-semibold text-black dark:text-white">{allWork.length}</span>
-              <span class="text-xs">Research entries</span>
-            </a>
-            <a href="/about#publications" class="stat-link">
-              <span class="block text-2xl font-semibold text-black dark:text-white">{preprintCount}</span>
-              <span class="text-xs">Preprints</span>
-            </a>
-          </div>
-        </aside>
-      </section>
-
-      <section aria-labelledby="interests-title" class="border-y border-black/10 dark:border-white/10 py-7 sm:py-8">
-        <h2 id="interests-title" class="eyebrow mb-6">Research interests</h2>
-        <div class="grid gap-7 md:grid-cols-3 md:gap-8">
-          {interests.map(interest => (
-            <div>
-              <span class="text-xs font-mono text-blue-600 dark:text-blue-400">{interest.number}</span>
-              <h3 class="mt-2 text-base font-semibold text-black dark:text-white">{interest.title}</h3>
-              <p class="mt-2 text-sm leading-relaxed text-black/65 dark:text-white/70">{interest.description}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {research.length > 0 && (
-        <section id="research" aria-labelledby="research-title" class="scroll-mt-28 space-y-6">
-          <div class="section-heading">
-            <div>
-              <p class="eyebrow mb-2">Theory & practice</p>
-              <h2 id="research-title" class="section-title">Selected research</h2>
-              <p class="section-description">Preprints and ongoing work, with my role and contributions.</p>
-            </div>
-            <a href="/work" class="text-link shrink-0 text-sm">All research <span aria-hidden="true">→</span></a>
-          </div>
-          <ul class="grid gap-5 md:grid-cols-2">
-            {research.map(entry => (
-              <li class="research-card flex min-w-0 flex-col rounded-2xl border border-black/10 dark:border-white/15 bg-white/55 dark:bg-white/[0.04] p-6 sm:p-7">
-                <div class="flex flex-wrap gap-2 text-xs mb-4">
-                  <span class="rounded-full bg-blue-500/10 px-2.5 py-1 font-medium text-blue-700 dark:text-blue-300">{entry.data.role}</span>
-                  {entry.data.status && <span class="rounded-full border border-black/10 dark:border-white/15 px-2.5 py-1">{entry.data.status}</span>}
-                </div>
-                <h3 class="text-xl font-semibold leading-snug tracking-tight text-black dark:text-white">
-                  <a href={`/work#research-${entry.slug}`} class="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">{entry.data.title ?? entry.data.company}</a>
-                </h3>
-                <p class="mt-2 text-xs text-black/55 dark:text-white/60">{entry.data.company}</p>
-                <p class="mt-4 text-sm leading-relaxed text-black/70 dark:text-white/75">{entry.data.summary}</p>
-                {entry.data.contribution && <p class="mt-4 text-xs leading-relaxed"><span class="font-semibold text-black/80 dark:text-white/85">My contribution:</span> {entry.data.contribution}</p>}
-                <div class="mt-auto pt-5">
-                  <div class="flex flex-wrap gap-2 text-xs text-black/60 dark:text-white/65">
-                    {entry.data.tags?.slice(0, 2).map(tag => <span class="rounded-md bg-black/[0.04] dark:bg-white/[0.07] px-2 py-1">{tag}</span>)}
-                  </div>
-                  <div class="mt-5 flex flex-wrap gap-x-5 gap-y-3 border-t border-black/10 dark:border-white/10 pt-4 text-sm">
-                    {entry.data.paperURL && <a href={entry.data.paperURL} target="_blank" rel="noopener noreferrer" class="font-medium text-blue-700 dark:text-blue-300">Read preprint <span aria-hidden="true">↗</span></a>}
-                    <a href={`/work#research-${entry.slug}`} class="text-link" aria-label={`Research details: ${entry.data.title ?? entry.data.company}`}>Research details <span aria-hidden="true">→</span></a>
-                  </div>
-                </div>
-              </li>
-            ))}
-          </ul>
         </section>
-      )}
 
-      <section id="writing" aria-labelledby="writing-title" class="scroll-mt-28 space-y-6">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow mb-2">Notes along the way</p>
-            <h2 id="writing-title" class="section-title">Writing & notes</h2>
-            <p class="section-description">Technical notes, reading, and things I am learning.</p>
+        <!-- About Me -->
+        <section class="animate space-y-6">
+          <h2
+            class="section-title flex items-center gap-2"
+          >
+            <span class="animate-float inline-block">📖</span>
+            About Me
+          </h2>
+          <div
+            class="space-y-4 text-black/60 dark:text-white/60 leading-relaxed"
+          >
+            <p>
+              I am currently an undergraduate student in the Turing Class at
+              SUSTech, majoring in Computer Science and Engineering. My academic
+              background combines rigorous training in algorithms, mathematics,
+              and machine learning, with a growing research focus on theoretical
+              aspects of optimization and intelligent systems.
+            </p>
+            <p>
+              I am particularly interested in understanding the theoretical
+              foundations that underpin modern AI systems, including
+              optimization dynamics in deep learning, the behavior of
+              evolutionary algorithms, decision-making in reinforcement
+              learning, and the design principles of agentic systems.
+            </p>
+            <p>
+              Please feel free to reach out if you are interested in my research
+              or would like to discuss related topics.
+            </p>
           </div>
-          <a href="/blog" class="text-link shrink-0 text-sm">All posts <span aria-hidden="true">→</span></a>
-        </div>
-        {posts.length > 0 && <ul class="grid gap-4">{posts.map(post => <li class="min-w-0"><ArrowCard entry={post} showMeta /></li>)}</ul>}
-        <div class="grid gap-3 sm:grid-cols-3" lang="zh-CN">
-          {notebooks.map(notebook => (
-            <a href={notebook.href} class="notebook-link">
-              <span class="flex items-center justify-between gap-3 text-sm font-medium text-black/80 dark:text-white/85">{notebook.title}<span aria-hidden="true">↗</span></span>
-              <span class="mt-1 block text-xs text-black/55 dark:text-white/60">{notebook.description}</span>
-            </a>
-          ))}
-        </div>
-        <div class="flex flex-wrap gap-5 text-sm">
-          <a href="/blog/columns" class="text-link">Browse columns <span aria-hidden="true">→</span></a>
-          <a href="/blog/archive" class="text-link">Archive <span aria-hidden="true">→</span></a>
-          <a href="/blog/tags" class="text-link">Tags <span aria-hidden="true">→</span></a>
-        </div>
-      </section>
+        </section>
 
-      <section aria-labelledby="contact-title">
-        <GlassCard hover={false} shine={false} padding="p-6 sm:p-8">
-          <div class="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
-            <div>
-              <h2 id="contact-title" class="text-2xl font-semibold text-black dark:text-white">Let's connect</h2>
-              <p class="mt-2 text-sm text-black/65 dark:text-white/75">For research conversations, collaborations, or a shared idea.</p>
-              <a href={`mailto:${SITE.EMAIL}`} class="text-link mt-3 inline-block text-sm break-all">{SITE.EMAIL}</a>
+        <!-- Education -->
+        <section id="education" class="animate space-y-6">
+          <h2
+            class="section-title flex items-center gap-2"
+          >
+            <span
+              class="animate-float inline-block"
+              style="animation-delay: 0.4s;">🎓</span
+            >
+            Education
+          </h2>
+
+          <div class="relative pl-6 md:pl-8 space-y-8">
+            <div
+              class="absolute left-0 top-2 bottom-2 w-0.5 bg-gradient-to-b from-indigo-500/30 via-sky-500/30 to-transparent"
+            >
             </div>
-            <a href={`mailto:${SITE.EMAIL}`} class="btn-glass-primary self-start shrink-0 sm:self-center">Get in touch <span aria-hidden="true">↗</span></a>
+            {
+              education.map((edu, index) => (
+                <div
+                  class="relative animate"
+                  style={`animation-delay: ${index * 100}ms`}
+                >
+                  <div
+                    class={`absolute -left-6 md:-left-8 top-1.5 w-3 h-3 rounded-full ${edu.dotClass} ring-4 ring-white dark:ring-stone-900`}
+                  />
+                  <GlassCard class="hover-lift" padding="p-5">
+                    <div class="flex flex-wrap gap-2 items-center text-sm text-black/40 dark:text-white/40 mb-2">
+                      <span>{edu.period}</span>
+                      <span
+                        class={`px-2 py-0.5 rounded-full text-xs font-medium border backdrop-blur-sm ${edu.badgeClass}`}
+                      >
+                        {edu.role}
+                      </span>
+                    </div>
+                    <h3 class="font-bold text-black dark:text-white text-lg mb-1 text-gradient-subtle">
+                      {edu.school}
+                    </h3>
+                    <p class="text-black/65 dark:text-white/75">
+                      {edu.description}
+                    </p>
+                  </GlassCard>
+                </div>
+              ))
+            }
           </div>
-          <div class="mt-6 flex flex-wrap gap-x-5 gap-y-3 border-t border-black/10 dark:border-white/10 pt-5 text-xs">
-            {SOCIALS.map(social => <a href={social.HREF} target="_blank" rel="noopener noreferrer" class="text-link">{socialLabel(social.NAME)}</a>)}
+        </section>
+
+        <!-- Research & Experience -->
+        <section id="research" class="animate space-y-6">
+          <h2
+            class="section-title flex items-center gap-2"
+          >
+            <span
+              class="animate-float inline-block"
+              style="animation-delay: 0.47s;">🔬</span
+            >
+            Research & Experience
+          </h2>
+
+          <div class="space-y-4">
+            {
+              researchItems.map((item, index) => (
+                <GlassCard glow={index === 0} class="hover-lift" style={`animation-delay: ${index * 100}ms`} padding="p-5 md:p-6">
+                  <div class="flex flex-wrap gap-2 items-center text-sm text-black/40 dark:text-white/40 mb-2">
+                    <span>{item.period}</span>
+                    <span class="badge-tech text-xs">
+                      {item.role}
+                    </span>
+                  </div>
+                  <h3 class="font-bold text-black dark:text-white text-lg mb-2 text-gradient-subtle">
+                    {item.title}
+                  </h3>
+                  <p class="text-black/65 dark:text-white/75 leading-relaxed mb-3">
+                    {item.description}
+                  </p>
+                  <div class="flex flex-wrap gap-2">
+                    {item.tags.map((tag) => (
+                      <span class="badge-tech text-xs">
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                </GlassCard>
+              ))
+            }
           </div>
+        </section>
+
+        <!-- Skills & Knowledge -->
+        <section id="skills" class="animate space-y-6">
+          <div class="grid md:grid-cols-2 gap-8">
+            <!-- Skills -->
+            <div class="space-y-4">
+              <h2
+                class="section-title flex items-center gap-2"
+              >
+                <span
+                  class="animate-float inline-block"
+                  style="animation-delay: 0.5s;">🛠️</span
+                >
+                Skills
+              </h2>
+              <div class="grid grid-cols-2 gap-3">
+                {
+                  skills.map((skill, index) => (
+                    <GlassCard
+                      class="animate hover-lift"
+                      style={`animation-delay: ${index * 50}ms`}
+                      padding="p-3"
+                    >
+                      {skill.logo ? (
+                        <Image
+                          src={skill.logo}
+                          alt={skill.name}
+                          width={36}
+                          height={36}
+                          class="w-9 h-9 object-contain rounded-md mb-2"
+                        />
+                      ) : (
+                        <div class="w-9 h-9 rounded-xl bg-black/5 dark:bg-white/10 flex items-center justify-center mb-2">
+                          <span class="font-serif font-bold text-[10px] text-black/80 dark:text-white/80 leading-none">
+                            {skill.name === "LaTeX" ? (
+                              <>L<sup class="text-[0.6em] align-super">a</sup>TeX</>
+                            ) : (
+                              skill.name
+                            )}
+                          </span>
+                        </div>
+                      )}
+                      <h3 class="font-semibold text-black dark:text-white text-sm">
+                        {skill.name}
+                      </h3>
+                    </GlassCard>
+                  ))
+                }
+              </div>
+            </div>
+
+            <!-- Knowledge -->
+            <div class="space-y-4">
+              <h2
+                class="section-title flex items-center gap-2"
+              >
+                <span
+                  class="animate-float inline-block"
+                  style="animation-delay: 0.6s;">📚</span
+                >
+                Knowledge
+              </h2>
+              <div class="space-y-4">
+                {
+                  knowledgeGroups.map((group, gIndex) => (
+                    <div
+                      class="animate"
+                      style={`animation-delay: ${gIndex * 100}ms`}
+                    >
+                      <div class="text-sm font-medium text-black/50 dark:text-white/50 mb-2">
+                        {group.category}
+                      </div>
+                      <div class="flex flex-wrap gap-2">
+                        {group.items.map((item, index) => (
+                          <span
+                            class="badge-tech text-sm"
+                            style={`animation-delay: ${index * 30}ms`}
+                          >
+                            {item}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  ))
+                }
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Preprints & Appointments -->
+        <section id="publications" class="animate scroll-mt-28 space-y-6">
+          <div class="grid md:grid-cols-2 gap-8">
+            <!-- Preprints -->
+            <div class="space-y-4">
+              <h2
+                class="section-title flex items-center gap-2"
+              >
+                <span
+                  class="animate-float inline-block"
+                  style="animation-delay: 1.2s;">📚</span
+                >
+                Preprints
+              </h2>
+              <div class="space-y-3">
+                {
+                  preprints.map(({ data }, index) => (
+                    <GlassCard
+                      class="animate hover-lift"
+                      style={`animation-delay: ${index * 100}ms`}
+                      padding="p-4"
+                    >
+                      <div class="flex flex-wrap items-center gap-2 mb-2">
+                        <span class="text-sm text-black/40 dark:text-white/40">
+                          {data.role}
+                        </span>
+                        {data.status && (
+                          <span class="px-2 py-0.5 rounded-full text-xs font-medium border backdrop-blur-sm bg-purple-500/10 text-purple-600 dark:text-purple-400 border-purple-500/20">
+                            {data.status}
+                          </span>
+                        )}
+                      </div>
+                      <h3 class="font-semibold text-black dark:text-white mb-2">
+                        <a href={data.paperURL} target="_blank" rel="noopener noreferrer" class="hover:underline underline-offset-4">
+                          {data.title ?? data.company}
+                        </a>
+                      </h3>
+                      {data.summary && (
+                        <p class="text-sm text-black/60 dark:text-white/70 mb-3">
+                          {data.summary}
+                        </p>
+                      )}
+                      <a href={data.paperURL} target="_blank" rel="noopener noreferrer" class="text-sm font-medium text-blue-600 dark:text-blue-400 hover:underline underline-offset-4">
+                        Read preprint <span aria-hidden="true">↗</span>
+                      </a>
+                    </GlassCard>
+                  ))
+                }
+              </div>
+            </div>
+
+            <!-- Appointments -->
+            <div class="space-y-4">
+              <h2
+                class="section-title flex items-center gap-2"
+              >
+                <span
+                  class="animate-float inline-block"
+                  style="animation-delay: 1.3s;">🏛️</span
+                >
+                Appointments
+              </h2>
+              <div class="space-y-3">
+                {
+                  appointments.map((app, index) => (
+                    <GlassCard
+                      class="animate hover-lift"
+                      style={`animation-delay: ${index * 100}ms`}
+                      padding="p-4"
+                    >
+                      <div class="text-sm text-black/40 dark:text-white/40 mb-1">
+                        {app.period}
+                      </div>
+                      <h3 class="font-bold text-black dark:text-white mb-1 text-gradient-subtle">
+                        {app.role}
+                      </h3>
+                      <p class="text-sm text-black/65 dark:text-white/75 mb-2">
+                        {app.org}
+                      </p>
+                      <p class="text-sm text-black/55 dark:text-white/65">
+                        {app.description}
+                      </p>
+                    </GlassCard>
+                  ))
+                }
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Honors & Awards -->
+        <section id="awards" class="animate space-y-6">
+          <h2
+            class="section-title flex items-center gap-2"
+          >
+            <span
+              class="animate-float inline-block"
+              style="animation-delay: 2.1s;">🏆</span
+            >
+            Honors & Awards
+          </h2>
+
+          <div class="grid md:grid-cols-2 gap-4">
+            <!-- GPA Featured -->
+            <GlassCard
+              glow
+              class="animate hover-lift md:col-span-2"
+              padding="p-6"
+            >
+              <div class="flex flex-col md:flex-row md:items-center gap-6">
+                <div class="text-5xl">📊</div>
+                <div class="flex-1">
+                  <div class="text-sm text-black/50 dark:text-white/50 mb-1">
+                    Cumulative GPA
+                  </div>
+                  <h3
+                    class="text-3xl font-bold text-black dark:text-white mb-2"
+                  >
+                    3.83 / 4.0
+                  </h3>
+                  <div
+                    class="grid grid-cols-2 md:grid-cols-4 gap-2 text-sm text-black/60 dark:text-white/60"
+                  >
+                    <span>Fall 2024: 3.72</span>
+                    <span>Spring 2024: 3.91</span>
+                    <span>Fall 2025: 3.85</span>
+                    <span>Spring 2026: 3.83</span>
+                  </div>
+                </div>
+              </div>
+            </GlassCard>
+
+            {
+              awards.map((award, index) => (
+                <GlassCard
+                  class="animate hover-lift"
+                  style={`animation-delay: ${(index + 1) * 100}ms`}
+                  padding="p-5"
+                >
+                  <div class="flex items-start gap-4">
+                    <div class="text-3xl">{award.icon}</div>
+                    <div class="flex-1">
+                      <div class="text-sm text-black/40 dark:text-white/40 mb-1">
+                        {award.year}
+                      </div>
+                      <h3 class="font-semibold text-black dark:text-white mb-1">
+                        {award.title}
+                      </h3>
+                      <p class="text-sm text-black/50 dark:text-white/50">
+                        {award.desc}
+                      </p>
+                    </div>
+                  </div>
+                </GlassCard>
+              ))
+            }
+
+            <!-- English Proficiency -->
+            <GlassCard
+              class="animate hover-lift md:col-span-2"
+              padding="p-5"
+            >
+              <div class="flex items-start gap-4">
+                <div class="text-3xl">🌐</div>
+                <div class="flex-1 min-w-0">
+                  <div class="text-sm text-black/50 dark:text-white/50 mb-2">
+                    English Proficiency
+                  </div>
+                  <div class="grid md:grid-cols-2 gap-4">
+                    <div>
+                      <h3
+                        class="font-semibold text-black dark:text-white mb-2 text-sm"
+                      >
+                        Standardized Tests
+                      </h3>
+                      <ul
+                        class="text-sm text-black/60 dark:text-white/60 space-y-1"
+                      >
+                        <li>
+                          • CET-4: <span
+                            class="font-medium text-black dark:text-white"
+                            >620/710</span>
+                        </li>
+                        <li>
+                          • CET-6: <span
+                            class="font-medium text-black dark:text-white"
+                            >624/710</span>
+                        </li>
+                        <li>
+                          • TOEFL: <span
+                            class="font-medium text-black dark:text-white"
+                            >To be taken in 2026</span>
+                        </li>
+                      </ul>
+                    </div>
+                    <div>
+                      <h3
+                        class="font-semibold text-black dark:text-white mb-2 text-sm"
+                      >
+                        Academic Courses
+                      </h3>
+                      <ul
+                        class="text-sm text-black/60 dark:text-white/60 space-y-1"
+                      >
+                        <li>
+                          • SUSTech English II: <span
+                            class="font-medium text-green-600 dark:text-green-400"
+                            >A (96/100)</span>
+                        </li>
+                        <li>
+                          • SUSTech English III: <span
+                            class="font-medium text-green-600 dark:text-green-400"
+                            >A+ (97/100)</span>
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </GlassCard>
+
+            <!-- Key Course Grades -->
+            <GlassCard
+              class="animate hover-lift md:col-span-2"
+              padding="p-5"
+            >
+              <div class="flex items-start gap-4">
+                <div class="text-3xl">🎓</div>
+                <div class="flex-1">
+                  <div class="text-sm text-black/50 dark:text-white/50 mb-2">
+                    Key Course Grades
+                  </div>
+                  <div
+                    class="grid md:grid-cols-2 gap-x-6 gap-y-1 text-sm text-black/60 dark:text-white/60"
+                  >
+                    {
+                      courseGrades.map((course) => (
+                        <div class="flex justify-between py-1 border-b border-black/5 dark:border-white/5">
+                          <span>{course.name}</span>
+                          <span class="font-medium text-black dark:text-white">
+                            {course.grade}
+                          </span>
+                        </div>
+                      ))
+                    }
+                  </div>
+                </div>
+              </div>
+            </GlassCard>
+          </div>
+        </section>
+
+        <!-- Interests -->
+        <section id="miscellaneous" class="animate space-y-6">
+          <h2
+            class="section-title flex items-center gap-2"
+          >
+            <span
+              class="animate-float inline-block"
+              style="animation-delay: 1s;">✨</span
+            >
+            Miscellaneous
+          </h2>
+
+          <div class="grid md:grid-cols-3 gap-4">
+            {
+              interests.map((item, index) => (
+                <GlassCard
+                  class="animate hover-lift"
+                  style={`animation-delay: ${index * 100}ms`}
+                  padding="p-5"
+                >
+                  <div class="text-3xl mb-3">{item.icon}</div>
+                  <h3 class="font-bold text-black dark:text-white mb-2 text-gradient-subtle">
+                    {item.title}
+                  </h3>
+                  <p class="text-sm text-black/60 dark:text-white/70">
+                    {item.desc}
+                  </p>
+                </GlassCard>
+              ))
+            }
+          </div>
+        </section>
+
+        <!-- Contact -->
+        <section id="contact" class="animate space-y-6">
+          <h2
+            class="section-title flex items-center gap-2"
+          >
+            <span
+              class="animate-float inline-block"
+              style="animation-delay: 1.5s;">🤝</span
+            >
+            Contact Me
+          </h2>
+
+          <GlassCard padding="p-6">
+            <p class="text-lg mb-6 text-black/60 dark:text-white/60">
+              I welcome discussions on research collaborations, academic
+              opportunities, and related topics. Please reach out via email or
+              any of the platforms below.
+            </p>
+
+            <div class="flex flex-wrap gap-3">
+              {
+                SOCIALS.map((SOCIAL) => (
+                  <a
+                    href={SOCIAL.HREF}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn-glass magnetic-btn capitalize"
+                  >
+                    {SOCIAL.NAME}
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      class="size-3"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    >
+                      <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3" />
+                    </svg>
+                  </a>
+                ))
+              }
+              <a
+                href={`mailto:${SITE.EMAIL}`}
+                class="btn-glass-primary magnetic-btn"
+              >
+                Email
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="size-3"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path
+                    d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"
+                  ></path>
+                  <polyline points="22,6 12,13 2,6"></polyline>
+                </svg>
+              </a>
+            </div>
+          </GlassCard>
+        </section>
+
+        <!-- Fun Facts -->
+        <section id="fun-facts" class="animate space-y-6">
+          <h2
+            class="section-title flex items-center gap-2"
+          >
+            <span
+              class="animate-float inline-block"
+              style="animation-delay: 2s;">🎯</span
+            >
+            Quick Facts
+          </h2>
+
+          <div class="flex flex-wrap gap-3">
+            {
+              funFacts.map((fact, index) => (
+                <div
+                  class="animate badge-tech"
+                  style={`animation-delay: ${index * 100}ms`}
+                >
+                  <span class="text-black/50 dark:text-white/50">
+                    {fact.label}:
+                  </span>
+                  <span class="text-black dark:text-white ml-1">
+                    {fact.value}
+                  </span>
+                </div>
+              ))
+            }
+          </div>
+        </section>
+      </div>
+
+      <!-- Sidebar -->
+      <aside class="hidden xl:block">
+        <div class="sticky top-24 space-y-6 pb-8">
+          <!-- Mini Profile -->
+          <GlassCard padding="p-5">
+            <div class="flex items-center gap-4 mb-4">
+              <div class="w-14 h-14 rounded-full bg-gradient-to-br from-blue-500 via-purple-500 to-pink-500 p-0.5">
+                <Image
+                  src={avatarImage}
+                  alt={SITE.NAME}
+                  class="w-full h-full rounded-full object-cover"
+                  width={56}
+                  height={56}
+                />
+              </div>
+              <div>
+                <h3 class="font-bold text-black dark:text-white">
+                  {SITE.NAME}
+                </h3>
+                <p class="text-xs text-black/50 dark:text-white/50">
+                  Turing Class @ SUSTech
+                </p>
+              </div>
+            </div>
+            <a
+              href={`mailto:${SITE.EMAIL}`}
+              class="block w-full text-center py-2 rounded-full btn-glass-primary"
+            >
+              Contact Me
+            </a>
+          </GlassCard>
+
+          <!-- Section Nav -->
+          <GlassCard padding="p-4">
+          <nav>
+            <h3
+              class="text-sm font-semibold text-black dark:text-white mb-3 px-2"
+            >
+              On this page
+            </h3>
+            <ul class="space-y-1" id="about-nav">
+              {
+                sections.map((section) => (
+                  <li>
+                    <a
+                      href={`#${section.id}`}
+                      class="about-nav-link block px-2 py-1.5 text-sm rounded-lg text-black/60 dark:text-white/60 hover:bg-black/5 dark:hover:bg-white/5 hover:text-black dark:hover:text-white transition-colors"
+                      data-target={section.id}
+                    >
+                      {section.label}
+                    </a>
+                  </li>
+                ))
+              }
+            </ul>
+          </nav>
         </GlassCard>
-      </section>
+        </div>
+      </aside>
     </div>
   </Container>
+
+  <script>
+    // Scroll reveal animation
+    const observerOptions = {
+      root: null,
+      rootMargin: "0px",
+      threshold: 0.1,
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("show");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, observerOptions);
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const animateElements = document.querySelectorAll(".animate");
+      animateElements.forEach((el) => observer.observe(el));
+    });
+
+    // Section nav scroll spy
+    const navLinks = document.querySelectorAll(".about-nav-link");
+    const sections = Array.from(navLinks)
+      .map((link) =>
+        document.getElementById(link.getAttribute("data-target") || ""),
+      )
+      .filter((section): section is HTMLElement => section !== null);
+
+    const spyObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            navLinks.forEach((link) => {
+              link.classList.remove(
+                "bg-black/10",
+                "dark:bg-white/10",
+                "text-black",
+                "dark:text-white",
+                "font-medium",
+              );
+              if (link.getAttribute("data-target") === entry.target.id) {
+                link.classList.add(
+                  "bg-black/10",
+                  "dark:bg-white/10",
+                  "text-black",
+                  "dark:text-white",
+                  "font-medium",
+                );
+              }
+            });
+          }
+        });
+      },
+      { rootMargin: "-20% 0px -60% 0px", threshold: 0 },
+    );
+
+    sections.forEach((section) => spyObserver.observe(section));
+
+    // Magnetic button effect (rAF-throttled)
+    document.querySelectorAll(".magnetic-btn").forEach((btn) => {
+      const el = btn as HTMLElement;
+      let rafId = 0;
+      let targetX = 0;
+      let targetY = 0;
+
+      const apply = () => {
+        rafId = 0;
+        el.style.transform = `translate(${targetX}px, ${targetY}px)`;
+      };
+
+      el.addEventListener("mousemove", (e) => {
+        const rect = el.getBoundingClientRect();
+        targetX = ((e as MouseEvent).clientX - rect.left - rect.width / 2) * 0.1;
+        targetY = ((e as MouseEvent).clientY - rect.top - rect.height / 2) * 0.1;
+        if (!rafId) rafId = requestAnimationFrame(apply);
+      });
+
+      el.addEventListener("mouseleave", () => {
+        if (rafId) {
+          cancelAnimationFrame(rafId);
+          rafId = 0;
+        }
+        el.style.transform = "translate(0, 0)";
+      });
+    });
+  </script>
 </PageLayout>
 
 <style>
-  .hero-grid { display: grid; gap: 2.5rem; align-items: center; }
-  .eyebrow { @apply text-xs font-semibold uppercase tracking-[0.16em] text-black/55 dark:text-white/60; }
-  .profile-panel { @apply rounded-2xl border border-black/10 dark:border-white/15 bg-white/50 dark:bg-white/[0.04] p-6; }
-  .stat-link { @apply rounded-xl p-2 -m-2 text-black/60 dark:text-white/70 transition-colors hover:bg-black/5 dark:hover:bg-white/5; }
-  .section-heading { @apply flex flex-wrap items-end justify-between gap-4; }
-  .section-description { @apply mt-2 text-sm leading-relaxed text-black/60 dark:text-white/70; }
-  .text-link { @apply text-black/70 dark:text-white/75 underline-offset-4 transition-colors hover:text-blue-700 dark:hover:text-blue-300 hover:underline; }
-  .notebook-link { @apply rounded-xl border border-black/10 dark:border-white/10 px-4 py-3 transition-colors hover:bg-white/60 dark:hover:bg-white/5; }
-  .research-card { transition: border-color 180ms ease, box-shadow 180ms ease; }
-  .research-card:hover { @apply border-blue-500/30 shadow-md; }
-  .homepage :global(a:focus-visible) { outline: 2px solid #3b82f6; outline-offset: 5px; border-radius: 4px; }
-  @media (min-width: 768px) { .hero-grid { grid-template-columns: minmax(0, 1fr) 280px; gap: 3rem; } }
-  @media (prefers-reduced-motion: reduce) { .homepage :global(*) { transition: none !important; animation: none !important; } }
+  section[id] {
+    scroll-margin-top: 7rem;
+  }
 </style>

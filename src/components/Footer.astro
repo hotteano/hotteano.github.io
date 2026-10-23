@@ -16,13 +16,22 @@ import BackToTop from "@components/BackToTop.astro";
     </div>
 
     <div class="flex flex-col md:flex-row justify-between items-center gap-4 py-6">
-      <div class="flex items-center gap-2 text-sm text-black/50 dark:text-white/50">
-        <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-black/5 dark:bg-white/10 text-xs">©</span>
-        <span>{new Date().getFullYear()}</span>
-        <span class="opacity-30">|</span>
-        <span class="font-medium text-black/75 dark:text-white/85">{SITE.NAME}</span>
-        <span class="opacity-30">•</span>
-        <span>Made with <span class="text-rose-500">❤️</span></span>
+      <div class="flex flex-col items-center md:items-start gap-2">
+        <div class="flex items-center gap-2 text-sm text-black/50 dark:text-white/50">
+          <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-black/5 dark:bg-white/10 text-xs">©</span>
+          <span>{new Date().getFullYear()}</span>
+          <span class="opacity-30">|</span>
+          <span class="font-medium text-black/75 dark:text-white/85">{SITE.NAME}</span>
+          <span class="opacity-30">•</span>
+          <span>Made with <span class="text-rose-500">❤️</span></span>
+        </div>
+
+        <a
+          href="/archive/home"
+          class="text-xs text-black/50 dark:text-white/50 hover:text-black dark:hover:text-white transition-colors"
+        >
+          Previous homepage
+        </a>
       </div>
 
       <div class="flex flex-wrap gap-2 items-center p-1 rounded-full border border-white/20 dark:border-white/10 bg-white/10 dark:bg-white/5 backdrop-blur-md">

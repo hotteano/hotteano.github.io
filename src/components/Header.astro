@@ -2,14 +2,16 @@
 import { SITE } from "@consts";
 
 const navItems = [
+  { label: "About", href: "/" },
   { label: "Research", href: "/work" },
   { label: "Blog", href: "/blog" },
-  { label: "About", href: "/about" },
 ];
 
 const pathname = Astro.url.pathname;
 const isActive = (href: string) =>
-  pathname === href || pathname.startsWith(`${href}/`);
+  href === "/"
+    ? pathname === "/"
+    : pathname === href || pathname.startsWith(`${href}/`);
 ---
 
 <header

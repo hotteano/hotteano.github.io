@@ -51,8 +51,9 @@ src/
 │   ├── PageLayout.astro
 │   └── BlogPostLayout.astro
 ├── pages/                # 页面路由
-│   ├── index.astro       # 首页
-│   ├── about.astro       # 关于页面
+│   ├── index.astro       # 个人主页（原 About 完整内容）
+│   ├── about.astro       # 旧链接重定向到首页，保留 query/hash
+│   ├── archive/home.astro # 旧首页布局归档，页脚可访问
 │   ├── blog/             # 博客列表/详情/标签/专栏/归档
 │   ├── projects/         # 项目列表/详情
 │   └── work/             # 工作经历
