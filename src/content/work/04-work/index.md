@@ -6,6 +6,13 @@ authors:
   - Mingxuan Yin
   - Pietro S. Oliveto
 authorNote: "Yanqiao Chen and Mingxuan Yin contributed equally. Pietro S. Oliveto is the corresponding author."
+affiliations:
+  - author: Yanqiao Chen
+    organization: sustech
+    role: Author
+  - author: Pietro S. Oliveto
+    organization: theory-of-ai
+    role: Corresponding author
 citationYear: 2027
 featured: true
 company: "SUSTech Theory of AI Lab"

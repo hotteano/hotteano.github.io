@@ -8,6 +8,13 @@ authors:
   - Zhen Cao
   - Yepang Liu
 authorNote: "In the arXiv version, the first three authors contributed equally and Yepang Liu is the corresponding author."
+affiliations:
+  - author: Yanqiao Chen
+    organization: sustech
+    role: Author
+  - author: Yepang Liu
+    organization: sqlab
+    role: Corresponding author
 citationYear: 2026
 featured: true
 company: "Individual Researcher"

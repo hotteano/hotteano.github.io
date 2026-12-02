@@ -9,6 +9,13 @@ authors:
   - Yutong Wan
   - Qi Hao
 authorNote: "Yanqiao Chen, Yuhan Rui, and Dongsheng Hou contributed equally."
+affiliations:
+  - author: Yanqiao Chen
+    organization: sustech
+    role: Author
+  - author: Qi Hao
+    organization: isus
+    role: Advisor
 citationYear: 2026
 featured: true
 company: "Southern University of Science and Technology"

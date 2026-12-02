@@ -1,6 +1,7 @@
 ---
 import { getCollection } from "astro:content";
 import GlassCard from "@components/GlassCard.astro";
+import AffiliationMark from "@components/AffiliationMark.astro";
 import aaaiLogo from "@assets/AAAI-Logo-Title-FullColor.svg";
 import { SITE } from "@consts";
 
@@ -57,7 +58,12 @@ const groups = [
                 </h4>
                 <p class={compact ? "mt-0.5 text-sm leading-snug" : "mt-2 leading-relaxed"}>
                   {data.authors?.map((author, i) => (
-                    <>{i > 0 && ", "}{author === SITE.NAME ? <strong>{author}</strong> : author}</>
+                    <>
+                      {i > 0 && ", "}{author === SITE.NAME ? <strong>{author}</strong> : author}
+                      {data.affiliations?.filter(credit => credit.author === author).map(credit => (
+                        <span class="ml-1"><AffiliationMark organization={credit.organization} context={`${credit.role} · ${author}`} inline /></span>
+                      ))}
+                    </>
                   ))}
                   {compact && data.status === "Preprint" && <span> · {data.citationYear}</span>}
                 </p>

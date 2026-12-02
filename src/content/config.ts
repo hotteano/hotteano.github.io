@@ -1,4 +1,5 @@
 import { defineCollection, z } from "astro:content";
+import { affiliationIds } from "../lib/affiliations";
 import remarkMath from "remark-math";
 import rehypeKatex from "rehype-katex";
 
@@ -31,6 +32,11 @@ const work = defineCollection({
     dateEnd: z.union([z.coerce.date(), z.string()]),
     status: z.enum(["Accepted", "Preprint", "Submitted", "Under Review", "Under Preparation", "In Progress"]).optional(),
     authors: z.array(z.string()).nonempty().optional(),
+    affiliations: z.array(z.object({
+      author: z.string(),
+      organization: z.enum(affiliationIds),
+      role: z.enum(["Author", "Corresponding author", "Advisor"]),
+    })).optional(),
     authorNote: z.string().optional(),
     citationYear: z.number().int().optional(),
     venue: z.string().optional(),

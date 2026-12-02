@@ -6,6 +6,10 @@ authors:
   - Yanqiao Chen
   - Yuhan Rui
 authorNote: "All three authors contributed equally."
+affiliations:
+  - author: Yanqiao Chen
+    organization: sustech
+    role: Author
 citationYear: 2026
 featured: true
 company: "Individual Researcher"

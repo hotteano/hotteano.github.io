@@ -13,6 +13,13 @@ authors:
   - Athena Zhuoming Zhong
   - Qi Hao
 authorNote: "The first four authors contributed equally. Yuhan Rui and Qi Hao are the corresponding authors."
+affiliations:
+  - author: Yuhan Rui
+    organization: sustech
+    role: Corresponding author
+  - author: Qi Hao
+    organization: isus
+    role: Corresponding author
 citationYear: 2026
 company: "Southern University of Science and Technology"
 role: "Co-author"

@@ -1,4 +1,5 @@
 ---
+import AffiliationMark from "@components/AffiliationMark.astro";
 import GlassCard from "@components/GlassCard.astro";
 
 const researchItems = [
@@ -9,6 +10,7 @@ const researchItems = [
     description:
       "I will join the Prediction and Action Lab through VISP and work with my advisor, Josiah Hanna.",
     tags: ["VISP"],
+    affiliations: [{ organization: "uw-madison", context: "Upcoming VISP host university" }],
   },
   {
     title: "SUSTech Theory of AI Lab",
@@ -17,6 +19,10 @@ const researchItems = [
     description:
       "I work with Mingxuan Yin and my advisor, Prof. Pietro Simone Oliveto, on when genetic programs generalize beyond their training examples. Our paper on learning k-CNF formulas was accepted to the AAAI 2027 Main Technical Track. We are preparing an extended manuscript for ACM Transactions on Evolutionary Learning and Optimization.",
     tags: ["Genetic Programming", "Generalization"],
+    affiliations: [
+      { organization: "theory-of-ai", context: "Research lab led by Pietro Simone Oliveto" },
+      { organization: "sustech", context: "Home university of the Theory of AI Lab" },
+    ],
   },
   {
     title: "Human–Object Interaction",
@@ -25,6 +31,7 @@ const researchItems = [
     description:
       "I study human–object interaction with Prof. Feng Zheng. We are preparing a manuscript for submission to CoRL 2027.",
     tags: ["Computer Vision", "Human–Object Interaction"],
+    affiliations: [{ organization: "vip", context: "Research lab led by HOI advisor Feng Zheng" }],
   },
   {
     title: "X Square Robot Hackathon",
@@ -33,8 +40,9 @@ const researchItems = [
     description:
       "At the hackathon in Shenzhen, my team used the robot API provided by X Square to build an agentic system with WALL-OSS-1.0 and the Quanta X1 Pro robot.",
     tags: ["Robot Learning", "Embodied AI"],
+    affiliations: [],
   },
-];
+] as const;
 ---
 
 <div class="space-y-4">
@@ -46,6 +54,9 @@ const researchItems = [
           <span class="badge-tech text-xs">
             {item.role}
           </span>
+          {item.affiliations.map(({ organization, context }) => (
+            <AffiliationMark organization={organization} context={context} />
+          ))}
         </div>
         <h3 class="font-bold text-black dark:text-white text-lg mb-2 text-gradient-subtle">
           {item.title}

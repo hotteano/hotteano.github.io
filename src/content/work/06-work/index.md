@@ -6,6 +6,10 @@ authors:
   - Dongsheng Hou
   - Yuhan Rui
 authorNote: "All three authors contributed equally. Yanqiao Chen is the corresponding author."
+affiliations:
+  - author: Yanqiao Chen
+    organization: sustech
+    role: Corresponding author
 citationYear: 2026
 company: "Individual Researcher"
 role: "Co-First Author"
