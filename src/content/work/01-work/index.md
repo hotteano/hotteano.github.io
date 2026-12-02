@@ -1,6 +1,6 @@
 ---
 title: "Shapley Context Pruning: Coalition-Aware Training for Lightweight Semantic Reranking"
-summary: "A sentence can supply a missing link between two pieces of evidence. Shapley Context Pruning scores sentences by what they contribute alongside others."
+summary: "We rank sentences by how much evidence each adds when read alongside other sentences."
 authors:
   - Yanqiao Chen
   - Dongsheng Hou

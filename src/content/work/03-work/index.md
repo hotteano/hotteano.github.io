@@ -1,6 +1,6 @@
 ---
 title: "From Spatial to Spectral: An Efficient, Frequency-Guided Feature Representation Learner for Small Object Detection"
-summary: "DERNet preserves fine details that help a detector locate tiny objects, even as its feature maps shrink."
+summary: "DERNet preserves high-frequency image details that help detectors locate objects only a few pixels wide."
 authors:
   - Yuhan Rui
   - Shihan Qiao

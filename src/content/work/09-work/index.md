@@ -1,6 +1,6 @@
 ---
 title: "PermVLA: Factorization Order as a Regularizer for VLA Learning"
-summary: "Varying the order in which a robot policy learns to predict actions lets it learn more from each expert demonstration."
+summary: "Varying action prediction order turns a single robot demonstration into several training tasks."
 authors:
   - Yanqiao Chen
   - Yuhan Rui

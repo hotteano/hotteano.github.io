@@ -1,6 +1,6 @@
 ---
 title: "BCPPO: Bachelier-Inspired Constrained Proximal Policy Optimization for Tail-Risk-Aware Safe Reinforcement Learning"
-summary: "BCPPO uses disagreement among cost predictors to discourage risky policy updates while keeping the deployed policy lightweight."
+summary: "BCPPO penalizes policy updates when several predictors disagree about the cost of an action."
 authors:
   - Dongsheng Hou
   - Yanqiao Chen

@@ -1,6 +1,6 @@
 ---
 title: "When Rerankers Work Together: Better and Faster Reranking without Joint Training"
-summary: "A fast first pass can make a reranker both cheaper and more accurate, but the benefit depends on which stages are paired."
+summary: "Shortlisting passages with a lightweight scorer can speed up reranking and improve question-answering accuracy."
 authors:
   - Yanqiao Chen
   - Dongsheng Hou
