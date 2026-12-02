@@ -2,7 +2,7 @@
 import PageLayout from "@layouts/PageLayout.astro";
 import Container from "@components/Container.astro";
 import GlassCard from "@components/GlassCard.astro";
-import AffiliationMark from "@components/AffiliationMark.astro";
+import AffiliationMarks from "@components/AffiliationMarks.astro";
 import PublicationList from "@components/PublicationList.astro";
 import ResearchExperienceList from "@components/ResearchExperienceList.astro";
 import { WORK } from "@consts";
@@ -21,9 +21,9 @@ import { WORK } from "@consts";
       <section id="ongoing-research" class="scroll-mt-28 space-y-4">
         <h2 class="text-2xl font-semibold">Ongoing Research</h2>
         <GlassCard padding="p-5 md:p-6" hover={false} shine={false}>
-          <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+          <div class="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-2 sm:gap-x-4">
             <h3 class="text-lg font-semibold">TELO journal extension of our AAAI 2027 paper</h3>
-            <AffiliationMark organization="theory-of-ai" context="Research lab led by TELO manuscript advisor Pietro Simone Oliveto" />
+            <AffiliationMarks organizations={["theory-of-ai"]} />
           </div>
           <p class="mt-2 leading-relaxed">
             I am preparing a manuscript for <em>ACM Transactions on Evolutionary Learning and Optimization</em>

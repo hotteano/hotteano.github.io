@@ -6,6 +6,7 @@ import ReadingProgress from "@components/ReadingProgress.astro";
 import MouseGlow from "@components/MouseGlow.astro";
 import FAQ from "@components/FAQ.astro";
 import GridBackground from "@components/GridBackground.astro";
+import AffiliationFilters from "@components/AffiliationFilters.astro";
 import { SITE } from "@consts";
 
 type Props = {
@@ -23,6 +24,7 @@ const { title, description, showSidebar = false } = Astro.props;
     <Head title={`${title} | ${SITE.NAME}`} description={description} />
   </head>
   <body class="noise-overlay">
+    <AffiliationFilters />
     <ReadingProgress />
     <MouseGlow />
     <GridBackground />

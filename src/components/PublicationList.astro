@@ -1,7 +1,7 @@
 ---
 import { getCollection } from "astro:content";
 import GlassCard from "@components/GlassCard.astro";
-import AffiliationMark from "@components/AffiliationMark.astro";
+import AffiliationMarks from "@components/AffiliationMarks.astro";
 import aaaiLogo from "@assets/AAAI-Logo-Title-FullColor.svg";
 import { SITE } from "@consts";
 
@@ -33,40 +33,44 @@ const groups = [
         {group.papers.map(async (paper) => {
           const { data } = paper;
           const Content = compact ? null : (await paper.render()).Content;
+          const organizations = data.affiliations?.map(credit => credit.organization) ?? [];
+          const showAaaiLogo = showVenueLogos && data.status === "Accepted" && data.venue?.startsWith("AAAI ");
           return (
             <article id={`research-${paper.slug}`} class="scroll-mt-28">
               <GlassCard padding={compact ? "px-5 py-2 md:px-6" : "p-5 md:p-6"} hover={false} shine={false}>
-                {(!compact || data.status === "Accepted") && (
-                  <div class:list={["flex flex-wrap items-baseline gap-x-3 gap-y-1 text-sm font-medium", compact ? "mb-1" : "mb-2"]}>
-                    {data.status === "Accepted" ? (
-                      <>
-                        <span class="text-emerald-700 dark:text-emerald-300">Accepted</span>
-                        <span>{data.venue}</span>
-                        {showVenueLogos && data.venue?.startsWith("AAAI ") && (
-                          <img src={aaaiLogo.src} alt="" width="100" height="24" class="self-center rounded bg-white px-2 py-1" />
+                <div class="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-2 sm:gap-x-4">
+                  <div class="min-w-0">
+                    {(!compact || data.status === "Accepted") && (
+                      <div class:list={["flex flex-wrap items-baseline gap-x-3 gap-y-1 text-sm font-medium", compact ? "mb-1" : "mb-2"]}>
+                        {data.status === "Accepted" ? (
+                          <>
+                            <span class="text-emerald-700 dark:text-emerald-300">Accepted</span>
+                            <span>{data.venue}</span>
+                          </>
+                        ) : (
+                          <span class="text-black/65 dark:text-white/75">{data.citationYear} · {data.status}</span>
                         )}
-                      </>
-                    ) : (
-                      <span class="text-black/65 dark:text-white/75">{data.citationYear} · {data.status}</span>
+                      </div>
                     )}
-                  </div>
-                )}
-                <h4 class:list={["font-semibold leading-snug text-black dark:text-white", compact ? "text-base" : "text-lg"]}>
-                  {data.paperURL
-                    ? <a href={data.paperURL} target="_blank" rel="noopener noreferrer" class="hover:underline underline-offset-4">{data.title}</a>
-                    : data.title}
-                </h4>
-                <p class={compact ? "mt-0.5 text-sm leading-snug" : "mt-2 leading-relaxed"}>
-                  {data.authors?.map((author, i) => (
-                    <>
-                      {i > 0 && ", "}{author === SITE.NAME ? <strong>{author}</strong> : author}
-                      {data.affiliations?.filter(credit => credit.author === author).map(credit => (
-                        <span class="ml-1"><AffiliationMark organization={credit.organization} context={`${credit.role} · ${author}`} inline /></span>
+                    <h4 class:list={["font-semibold leading-snug text-black dark:text-white", compact ? "text-base" : "text-lg"]}>
+                      {data.paperURL
+                        ? <a href={data.paperURL} target="_blank" rel="noopener noreferrer" class="hover:underline underline-offset-4">{data.title}</a>
+                        : data.title}
+                    </h4>
+                    <p class={compact ? "mt-0.5 text-sm leading-snug" : "mt-2 leading-relaxed"}>
+                      {data.authors?.map((author, i) => (
+                        <>{i > 0 && ", "}{author === SITE.NAME ? <strong>{author}</strong> : author}</>
                       ))}
-                    </>
-                  ))}
-                  {compact && data.status === "Preprint" && <span> · {data.citationYear}</span>}
-                </p>
+                      {compact && data.status === "Preprint" && <span> · {data.citationYear}</span>}
+                    </p>
+                  </div>
+                  <div class="flex flex-col items-end gap-y-2 empty:hidden">
+                    {showAaaiLogo && (
+                      <img src={aaaiLogo.src} alt="" width="100" height="24" class="h-auto w-16 sm:w-24 dark:brightness-0 dark:invert" />
+                    )}
+                    <AffiliationMarks organizations={organizations} compact={compact} />
+                  </div>
+                </div>
                 {data.authorNote && (!compact || data.status === "Accepted") && <p class="mt-1 text-sm text-black/65 dark:text-white/75">{data.authorNote}</p>}
                 <p class={compact ? "mt-1 text-sm leading-snug" : "mt-3 leading-relaxed"}>
                   {data.summary}

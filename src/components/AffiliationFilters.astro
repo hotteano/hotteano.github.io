@@ -1,0 +1,45 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="0"
+  height="0"
+  class="pointer-events-none absolute"
+  aria-hidden="true"
+  focusable="false"
+>
+  <defs>
+    <filter id="affiliation-white-matte" color-interpolation-filters="sRGB">
+      <!-- The smallest RGB channel is the white contribution of each pixel. -->
+      <feColorMatrix in="SourceGraphic" result="red" type="matrix" values="
+        1 0 0 0 0
+        1 0 0 0 0
+        1 0 0 0 0
+        0 0 0 1 0" />
+      <feColorMatrix in="SourceGraphic" result="green" type="matrix" values="
+        0 1 0 0 0
+        0 1 0 0 0
+        0 1 0 0 0
+        0 0 0 1 0" />
+      <feColorMatrix in="SourceGraphic" result="blue" type="matrix" values="
+        0 0 1 0 0
+        0 0 1 0 0
+        0 0 1 0 0
+        0 0 0 1 0" />
+      <feBlend in="red" in2="green" mode="darken" result="redGreenMin" />
+      <feBlend in="redGreenMin" in2="blue" mode="darken" result="minimum" />
+      <feColorMatrix in="minimum" result="matte" type="matrix" values="
+        0 0 0 0 1
+        0 0 0 0 1
+        0 0 0 0 1
+        1 0 0 0 0" />
+      <feComposite in="SourceGraphic" in2="matte" operator="arithmetic" k2="1" k3="-1" />
+    </filter>
+    <filter id="affiliation-black-matte" color-interpolation-filters="sRGB">
+      <!-- In the white-on-black grayscale mark, brightness is ink coverage. -->
+      <feColorMatrix in="SourceGraphic" type="matrix" values="
+        0 0 0 0 0
+        0 0 0 0 0
+        0 0 0 0 0
+        1 0 0 0 0" />
+    </filter>
+  </defs>
+</svg>

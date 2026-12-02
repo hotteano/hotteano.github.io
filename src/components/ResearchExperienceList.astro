@@ -1,5 +1,5 @@
 ---
-import AffiliationMark from "@components/AffiliationMark.astro";
+import AffiliationMarks from "@components/AffiliationMarks.astro";
 import GlassCard from "@components/GlassCard.astro";
 
 const researchItems = [
@@ -10,7 +10,7 @@ const researchItems = [
     description:
       "I will join the Prediction and Action Lab through VISP and work with my advisor, Josiah Hanna.",
     tags: ["VISP"],
-    affiliations: [{ organization: "uw-madison", context: "Upcoming VISP host university" }],
+    organizations: ["uw-madison"],
   },
   {
     title: "SUSTech Theory of AI Lab",
@@ -19,10 +19,7 @@ const researchItems = [
     description:
       "I work with Mingxuan Yin and my advisor, Prof. Pietro Simone Oliveto, on when genetic programs generalize beyond their training examples. Our paper on learning k-CNF formulas was accepted to the AAAI 2027 Main Technical Track. We are preparing an extended manuscript for ACM Transactions on Evolutionary Learning and Optimization.",
     tags: ["Genetic Programming", "Generalization"],
-    affiliations: [
-      { organization: "theory-of-ai", context: "Research lab led by Pietro Simone Oliveto" },
-      { organization: "sustech", context: "Home university of the Theory of AI Lab" },
-    ],
+    organizations: ["theory-of-ai", "sustech"],
   },
   {
     title: "Human–Object Interaction",
@@ -31,7 +28,7 @@ const researchItems = [
     description:
       "I study human–object interaction with Prof. Feng Zheng. We are preparing a manuscript for submission to CoRL 2027.",
     tags: ["Computer Vision", "Human–Object Interaction"],
-    affiliations: [{ organization: "vip", context: "Research lab led by HOI advisor Feng Zheng" }],
+    organizations: ["vip"],
   },
   {
     title: "X Square Robot Hackathon",
@@ -40,7 +37,7 @@ const researchItems = [
     description:
       "At the hackathon in Shenzhen, my team used the robot API provided by X Square to build an agentic system with WALL-OSS-1.0 and the Quanta X1 Pro robot.",
     tags: ["Robot Learning", "Embodied AI"],
-    affiliations: [],
+    organizations: [],
   },
 ] as const;
 ---
@@ -49,18 +46,18 @@ const researchItems = [
   {
     researchItems.map((item, index) => (
       <GlassCard glow={index === 0} class="hover-lift" style={`animation-delay: ${index * 100}ms`} padding="p-5 md:p-6">
-        <div class="flex flex-wrap gap-2 items-center text-sm text-black/40 dark:text-white/40 mb-2">
-          <span>{item.period}</span>
-          <span class="badge-tech text-xs">
-            {item.role}
-          </span>
-          {item.affiliations.map(({ organization, context }) => (
-            <AffiliationMark organization={organization} context={context} />
-          ))}
+        <div class="mb-2 grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-2 sm:gap-x-4">
+          <div class="min-w-0">
+            <div class="mb-2 flex flex-wrap items-center gap-2 text-sm text-black/40 dark:text-white/40">
+              <span>{item.period}</span>
+              <span class="badge-tech text-xs">{item.role}</span>
+            </div>
+            <h3 class="font-bold text-black dark:text-white text-lg text-gradient-subtle">
+              {item.title}
+            </h3>
+          </div>
+          <AffiliationMarks organizations={item.organizations} />
         </div>
-        <h3 class="font-bold text-black dark:text-white text-lg mb-2 text-gradient-subtle">
-          {item.title}
-        </h3>
         <p class="text-black/65 dark:text-white/75 leading-relaxed mb-3">
           {item.description}
         </p>

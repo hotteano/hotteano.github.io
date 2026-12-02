@@ -1,0 +1,79 @@
+---
+import { affiliations, type AffiliationId } from "@lib/affiliations";
+
+interface Props {
+  organizations: readonly AffiliationId[];
+  compact?: boolean;
+}
+
+const { organizations, compact = false } = Astro.props;
+const units = [...new Set(organizations)];
+---
+
+{units.length > 0 && (
+  <div role="group" aria-label="Affiliations" class:list={["affiliation-marks", { compact }]}>
+    {units.map((id) => {
+      const { name, logo, website, matte } = affiliations[id];
+      return (
+        <a href={website} title={name} aria-label={name} data-organization={id} target="_blank" rel="noopener noreferrer">
+          <img
+            src={logo}
+            alt=""
+            loading="lazy"
+            decoding="async"
+            style={matte === "none" ? undefined : `filter: url(#affiliation-${matte}-matte) var(--ink-adjustment, brightness(1))`}
+          />
+        </a>
+      );
+    })}
+  </div>
+)}
+
+<style>
+  .affiliation-marks {
+    --mark-size: clamp(1.875rem, 5vw, 2.5rem);
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.375rem;
+  }
+  .compact {
+    --mark-size: clamp(1.625rem, 4vw, 2rem);
+  }
+  a {
+    display: block;
+    width: var(--mark-size);
+    height: var(--mark-size);
+    overflow: hidden;
+    border-radius: 2px;
+  }
+  a:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  [data-organization="sustech"] img {
+    /* The university symbol occupies the central 224px of the 413px canvas. */
+    transform: scale(1.75);
+  }
+  [data-organization="vip"] {
+    width: clamp(6.75rem, 16vw, 7.875rem);
+  }
+  :global(.dark) [data-organization="vip"] img {
+    filter: brightness(1.45);
+  }
+  :global(.dark) [data-organization="isus"],
+  :global(.dark) [data-organization="uw-madison"] {
+    --ink-adjustment: invert(1);
+  }
+  :global(.dark) [data-organization="sqlab"] {
+    --ink-adjustment: invert(1) hue-rotate(180deg);
+  }
+  :global(.dark) [data-organization="theory-of-ai"] {
+    --ink-adjustment: brightness(1.45);
+  }
+</style>
