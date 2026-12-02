@@ -1,0 +1,66 @@
+---
+import GlassCard from "@components/GlassCard.astro";
+
+const researchItems = [
+  {
+    title: "University of Wisconsin–Madison",
+    period: "Spring 2027 · Upcoming",
+    role: "Visiting Student Researcher",
+    description:
+      "I will join the Prediction and Action Lab through VISP and work with my advisor, Josiah Hanna.",
+    tags: ["VISP"],
+  },
+  {
+    title: "SUSTech Theory of AI Lab",
+    period: "2026",
+    role: "Undergraduate Researcher",
+    description:
+      "I work with Mingxuan Yin and my advisor, Prof. Pietro Simone Oliveto, on when genetic programs generalize beyond their training examples. Our paper on learning k-CNF formulas was accepted to the AAAI 2027 Main Technical Track. We are preparing an extended manuscript for ACM Transactions on Evolutionary Learning and Optimization.",
+    tags: ["Genetic Programming", "Generalization"],
+  },
+  {
+    title: "Human–Object Interaction",
+    period: "2026",
+    role: "Undergraduate Researcher",
+    description:
+      "I study human–object interaction with Prof. Feng Zheng. We are preparing a manuscript for submission to CoRL 2027.",
+    tags: ["Computer Vision", "Human–Object Interaction"],
+  },
+  {
+    title: "X Square Robot Hackathon",
+    period: "2026",
+    role: "Team Member",
+    description:
+      "At the hackathon in Shenzhen, my team used the robot API provided by X Square to build an agentic system with WALL-OSS-1.0 and the Quanta X1 Pro robot.",
+    tags: ["Robot Learning", "Embodied AI"],
+  },
+];
+---
+
+<div class="space-y-4">
+  {
+    researchItems.map((item, index) => (
+      <GlassCard glow={index === 0} class="hover-lift" style={`animation-delay: ${index * 100}ms`} padding="p-5 md:p-6">
+        <div class="flex flex-wrap gap-2 items-center text-sm text-black/40 dark:text-white/40 mb-2">
+          <span>{item.period}</span>
+          <span class="badge-tech text-xs">
+            {item.role}
+          </span>
+        </div>
+        <h3 class="font-bold text-black dark:text-white text-lg mb-2 text-gradient-subtle">
+          {item.title}
+        </h3>
+        <p class="text-black/65 dark:text-white/75 leading-relaxed mb-3">
+          {item.description}
+        </p>
+        <div class="flex flex-wrap gap-2">
+          {item.tags.map((tag) => (
+            <span class="badge-tech text-xs">
+              {tag}
+            </span>
+          ))}
+        </div>
+      </GlassCard>
+    ))
+  }
+</div>

@@ -1,211 +1,25 @@
 ---
-import { getCollection } from "astro:content";
 import PageLayout from "@layouts/PageLayout.astro";
 import Container from "@components/Container.astro";
-import GlassCard from "@components/GlassCard.astro";
 import PublicationList from "@components/PublicationList.astro";
-import { dateRange } from "@lib/utils";
+import ResearchExperienceList from "@components/ResearchExperienceList.astro";
 import { WORK } from "@consts";
-
-import NeurIPSLogo from "@assets/NeurIPS-logo.svg";
-import AAAILogo from "@assets/AAAI-Logo-Title-FullColor.svg";
-import ICLRLogo from "@assets/ICLR-logo.svg";
-import ICMLLogo from "@assets/ICML-logo.svg";
-
-const collection = (await getCollection("work", ({ data }) => data.citationYear === undefined))
-  .sort((a, b) => new Date(b.data.dateStart).valueOf() - new Date(a.data.dateStart).valueOf());
-
-const work = await Promise.all(
-  collection.map(async (item) => {
-    const { Content } = await item.render();
-    return { ...item, Content };
-  })
-);
-
-const venueTheme = (venue?: string, paperURL?: string) => {
-  switch (venue) {
-    case "NeurIPS 2026":
-      return {
-        bar: "from-blue-500 via-indigo-500 to-purple-500",
-        badge: "border-blue-500/30 bg-blue-500/10 !text-blue-700 dark:!text-blue-300",
-        logo: NeurIPSLogo,
-        watermark: "NeurIPS",
-      };
-    case "AAAI 2027":
-      return {
-        bar: "from-amber-500 via-orange-500 to-rose-500",
-        badge: "border-amber-500/30 bg-amber-500/10 !text-amber-700 dark:!text-amber-300",
-        logo: AAAILogo,
-        watermark: "AAAI",
-      };
-    case "ICLR 2027":
-      return {
-        bar: "from-teal-500 via-cyan-500 to-sky-500",
-        badge: "border-teal-500/30 bg-teal-500/10 !text-teal-700 dark:!text-teal-300",
-        logo: ICLRLogo,
-        watermark: "ICLR",
-      };
-    case "ICML 2027":
-      return {
-        bar: "from-violet-500 via-purple-500 to-fuchsia-500",
-        badge: "border-violet-500/30 bg-violet-500/10 !text-violet-700 dark:!text-violet-300",
-        logo: ICMLLogo,
-        watermark: "ICML",
-      };
-    default:
-      if (paperURL?.includes("arxiv.org")) {
-        return {
-          bar: "from-red-500 via-rose-500 to-red-600",
-          badge: "border-red-500/30 bg-red-500/10 !text-red-700 dark:!text-red-300",
-          logo: null,
-          watermark: "arXiv",
-        };
-      }
-      return {
-        bar: "from-slate-400 to-slate-600",
-        badge: "border-white/20 bg-white/10",
-        logo: null,
-        watermark: "WORK",
-      };
-  }
-};
-
-const statusTheme = (status?: string) => {
-  switch (status) {
-    case "Submitted":
-      return "border-emerald-500/30 bg-emerald-500/10 !text-emerald-700 dark:!text-emerald-300";
-    case "Under Review":
-      return "border-blue-500/30 bg-blue-500/10 !text-blue-700 dark:!text-blue-300";
-    case "Under Preparation":
-      return "border-amber-500/30 bg-amber-500/10 !text-amber-700 dark:!text-amber-300";
-    case "In Progress":
-      return "border-purple-500/30 bg-purple-500/10 !text-purple-700 dark:!text-purple-300";
-    default:
-      return "border-white/20 bg-white/10";
-  }
-};
 ---
 
 <PageLayout title={WORK.TITLE} description={WORK.DESCRIPTION}>
   <Container>
     <div class="space-y-10">
-      <div class="animate space-y-2">
-        <h1 class="section-title">Work & Research</h1>
-      </div>
+      <h1 class="section-title">Research</h1>
 
       <section id="publications" class="scroll-mt-28 space-y-4">
         <h2 class="text-2xl font-semibold">Publications</h2>
-        <PublicationList expandAbstracts />
+        <PublicationList expandAbstracts showVenueLogos />
       </section>
 
-      <div class="grid gap-6">
-        {work.length > 0 && <h2 class="text-2xl font-semibold">Ongoing research</h2>}
-        {work.map((entry) => {
-          const theme = venueTheme(entry.data.venue, entry.data.paperURL);
-          return (
-            <div id={`research-${entry.slug}`} class="scroll-mt-28">
-            <GlassCard
-              glow
-              class="animate hover-lift relative overflow-hidden"
-              padding="p-0"
-            >
-              {/* Top colored accent bar */}
-              <div class={`h-1.5 w-full bg-gradient-to-r ${theme.bar}`} />
-
-              {/* Large watermark */}
-              <div
-                class="absolute -right-4 -top-2 text-7xl md:text-8xl font-black tracking-tighter text-black/[0.04] dark:text-white/[0.04] select-none pointer-events-none z-0"
-                aria-hidden="true"
-              >
-                {theme.watermark}
-              </div>
-
-              <div class="relative z-10 p-6 md:p-8">
-                {/* Header: meta + logo */}
-                <div class="flex flex-col md:flex-row md:items-start justify-between gap-4 mb-4">
-                  <div class="flex-1 min-w-0">
-                    <div class="flex flex-wrap gap-2 items-center text-sm mb-3">
-                      <span class="badge-tech">
-                        {dateRange(entry.data.dateStart, entry.data.dateEnd)}
-                      </span>
-                      {entry.data.venue && (
-                        <span class={`badge-tech ${theme.badge}`}>
-                          {entry.data.venue}
-                        </span>
-                      )}
-                      {entry.data.status && (
-                        <span class={`badge-tech ${statusTheme(entry.data.status)}`}>
-                          {entry.data.status}
-                        </span>
-                      )}
-                      <span class="badge-tech">
-                        {entry.data.role}
-                      </span>
-                      {entry.data.contribution && (
-                        <span class="badge-tech border-purple-500/30 bg-purple-500/10 !text-purple-700 dark:!text-purple-300">
-                          {entry.data.contribution}
-                        </span>
-                      )}
-                    </div>
-
-                    <h2 class="text-xl md:text-2xl font-bold text-black dark:text-white text-gradient-subtle">
-                      {entry.data.title ?? entry.data.company}
-                    </h2>
-                    {entry.data.title && (
-                      <p class="mt-2 text-sm text-black/60 dark:text-white/60">
-                        {entry.data.company}
-                      </p>
-                    )}
-                  </div>
-
-                  {/* Venue logo / cover */}
-                  {theme.logo ? (
-                    <div class="shrink-0 rounded-lg bg-white/90 dark:bg-white/95 p-2 shadow-sm">
-                      <img
-                        src={theme.logo.src}
-                        alt={entry.data.venue}
-                        class="w-auto object-contain rounded h-8 md:h-10"
-                      />
-                    </div>
-                  ) : null}
-                </div>
-
-                {/* Tags */}
-                {entry.data.tags && entry.data.tags.length > 0 && (
-                  <div class="flex flex-wrap gap-2 mb-5">
-                    {entry.data.tags.map((tag) => (
-                      <span class="badge-tech text-xs">{tag}</span>
-                    ))}
-                  </div>
-                )}
-
-                {/* Content */}
-                <article class="prose-sm">
-                  <entry.Content />
-                </article>
-
-                {/* Action buttons */}
-                {entry.data.paperURL && (
-                  <div class="mt-6 flex flex-wrap gap-2">
-                    <a
-                      href={entry.data.paperURL}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="btn-glass text-xs"
-                    >
-                      {entry.data.paperURL.includes("arxiv.org") ? "Read preprint" : "Read paper"}
-                      <svg xmlns="http://www.w3.org/2000/svg" class="size-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/>
-                      </svg>
-                    </a>
-                  </div>
-                )}
-              </div>
-            </GlassCard>
-            </div>
-          );
-        })}
-      </div>
+      <section id="research" class="scroll-mt-28 space-y-4">
+        <h2 class="text-2xl font-semibold">Research Experience</h2>
+        <ResearchExperienceList />
+      </section>
     </div>
   </Container>
 </PageLayout>
