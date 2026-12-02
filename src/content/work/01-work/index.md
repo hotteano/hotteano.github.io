@@ -1,13 +1,21 @@
 ---
-title: "Structured Context Design for LLMs"
-summary: "Studying how structured context design affects LLM reasoning and decision-making through reproducible empirical evaluation."
+title: "Shapley Context Pruning: Coalition-Aware Training for Lightweight Semantic Reranking"
+summary: "A sentence can supply a missing link between two pieces of evidence. Shapley Context Pruning scores sentences by what they contribute alongside others."
+authors:
+  - Yanqiao Chen
+  - Dongsheng Hou
+  - Yuhan Rui
+  - Zhen Cao
+  - Yepang Liu
+authorNote: "In the arXiv version, the first three authors contributed equally and Yepang Liu is the corresponding author."
+citationYear: 2026
 featured: true
 company: "Individual Researcher"
 role: "Co-First Author"
 contribution: "Problem Formulation & Empirical Design"
 dateStart: "01/08/2026"
 dateEnd: "05/15/2026"
-status: "Under Review"
+status: "Preprint"
 paperURL: "https://arxiv.org/abs/2607.16209"
 tags:
   - Context Engineering
@@ -16,8 +24,6 @@ tags:
   - Empirical Study
 ---
 
-Co-first author of a work on context engineering, now available as a preprint on **arXiv**. The study explores how structured context design affects reasoning and decision-making in large language models, with an emphasis on theoretical understanding and reproducible empirical protocols.
+For retrieval-augmented question answering, we treat sentences as players in a cooperative game. A lightweight Deep Sets model scores groups of sentences regardless of their order. By sampling groups, we estimate how much each sentence adds to the evidence and use that estimate to prune the context. We derive sampling bounds for preserving the highest-ranked candidates. In experiments, the model ranked evidence more accurately than the comparison methods on MuSiQue, 2WikiMultiHopQA, and FEVER, as measured by ranking AUC.
 
-**My contribution** focuses on the initial problem formulation, validation of the core idea, and the large-scale empirical design. I also propose a theoretical framing of how context structure influences model behavior, to be developed in future work.
-
-**Keywords / skills involved:** empirical protocol design, LLM evaluation, reproducible experiments.
+The linked arXiv version is titled *Shapley Context Pruning: A Cooperative Game Perspective for Context Reranking and Pruning*.

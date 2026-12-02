@@ -3,6 +3,7 @@ import { getCollection } from "astro:content";
 import PageLayout from "@layouts/PageLayout.astro";
 import Container from "@components/Container.astro";
 import GlassCard from "@components/GlassCard.astro";
+import PublicationList from "@components/PublicationList.astro";
 import { dateRange } from "@lib/utils";
 import { WORK } from "@consts";
 
@@ -11,7 +12,7 @@ import AAAILogo from "@assets/AAAI-Logo-Title-FullColor.svg";
 import ICLRLogo from "@assets/ICLR-logo.svg";
 import ICMLLogo from "@assets/ICML-logo.svg";
 
-const collection = (await getCollection("work"))
+const collection = (await getCollection("work", ({ data }) => data.citationYear === undefined))
   .sort((a, b) => new Date(b.data.dateStart).valueOf() - new Date(a.data.dateStart).valueOf());
 
 const work = await Promise.all(
@@ -89,14 +90,16 @@ const statusTheme = (status?: string) => {
   <Container>
     <div class="space-y-10">
       <div class="animate space-y-2">
-        <div class="text-sm text-black/50 dark:text-white/50">Experience</div>
         <h1 class="section-title">Work & Research</h1>
-        <p class="text-black/65 dark:text-white/75 max-w-2xl">
-          Research internships, academic collaborations, and ongoing projects.
-        </p>
       </div>
 
+      <section id="publications" class="scroll-mt-28 space-y-4">
+        <h2 class="text-2xl font-semibold">Publications</h2>
+        <PublicationList expandAbstracts />
+      </section>
+
       <div class="grid gap-6">
+        {work.length > 0 && <h2 class="text-2xl font-semibold">Ongoing research</h2>}
         {work.map((entry) => {
           const theme = venueTheme(entry.data.venue, entry.data.paperURL);
           return (

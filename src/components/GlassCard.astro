@@ -1,6 +1,7 @@
 ---
 interface Props {
   class?: string;
+  style?: string;
   hover?: boolean;
   glow?: boolean;
   padding?: string;
@@ -9,6 +10,7 @@ interface Props {
 
 const {
   class: className = "",
+  style,
   hover = true,
   glow = false,
   padding = "p-6",
@@ -17,6 +19,7 @@ const {
 ---
 
 <div
+  style={style}
   class:list={[
     "glass-card relative overflow-hidden rounded-2xl",
     "border border-white/25 dark:border-white/15",

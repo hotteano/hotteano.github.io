@@ -1,12 +1,18 @@
 ---
-title: "Evaluation and Reranking of RAG Cascades"
-summary: "Developing an evaluation framework for RAG semantic cascades and coarse-grained rerankers, supported by large-scale empirical studies."
+title: "When Rerankers Work Together: Better and Faster Reranking without Joint Training"
+summary: "A fast first pass can make a reranker both cheaper and more accurate, but the benefit depends on which stages are paired."
+authors:
+  - Yanqiao Chen
+  - Dongsheng Hou
+  - Yuhan Rui
+authorNote: "All three authors contributed equally. Yanqiao Chen is the corresponding author."
+citationYear: 2026
 company: "Individual Researcher"
 role: "Co-First Author"
 dateStart: "01/08/2026"
 dateEnd: "05/15/2026"
-status: "Under Preparation"
-venue: "ICLR 2027"
+status: "Preprint"
+paperURL: "https://arxiv.org/abs/2611.33844"
 tags:
   - Context Engineering
   - Large Language Models
@@ -14,8 +20,4 @@ tags:
   - Empirical Study
 ---
 
-Co-first author of a context-engineering work currently under review at **ICLR 2027**. The study introduce a framework for evaluating RAG semantic cascades, together with a series of pratical coarse-grained reranker that improves reranking cascades.
-
-**My contribution** focused on the initial problem formulation, core idea validation, and large-scale empirical design. We perform comprehensive experiments on our argument.
-
-**Keywords / skills involved:** empirical evaluation protocol design, LLM evaluation, Long-context QA.
+We test how independently trained rerankers work together in retrieval-augmented question answering. Two lightweight scorers use cached passage representations to shortlist evidence for a more expensive reranker. On NoLiMa 32K with Gemma as the reader, adding this first pass raised answer accuracy by 4.02–9.43 percentage points and sped up pruning by a factor of 1.57–1.88. Removing each stage in turn revealed that a cascade can beat its final reranker while still trailing its first stage alone.

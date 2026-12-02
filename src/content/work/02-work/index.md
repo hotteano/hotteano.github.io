@@ -1,12 +1,18 @@
 ---
-title: "Tail-Risk Constraints for Safe Reinforcement Learning"
-summary: "Developing risk-sensitive reinforcement learning methods with tail-risk constraints, convergence analysis, and theoretical safety guarantees."
+title: "BCPPO: Bachelier-Inspired Constrained Proximal Policy Optimization for Tail-Risk-Aware Safe Reinforcement Learning"
+summary: "BCPPO uses disagreement among cost predictors to discourage risky policy updates while keeping the deployed policy lightweight."
+authors:
+  - Dongsheng Hou
+  - Yanqiao Chen
+  - Yuhan Rui
+authorNote: "All three authors contributed equally."
+citationYear: 2026
 featured: true
 company: "Individual Researcher"
 role: "Co-First Author"
 dateStart: "01/08/2026"
 dateEnd: "09/01/2026"
-status: "Under Preparation"
+status: "Preprint"
 paperURL: "https://arxiv.org/abs/2608.30283"
 contribution: "Algorithm Design & Analysis"
 tags:
@@ -17,8 +23,4 @@ tags:
   - Empirical Study
 ---
 
-Co-first author of a safe reinforcement learning project, now available as a preprint on **arXiv**. The work approaches safety through a risk-sensitive framework inspired by quantitative finance, using tail-risk estimation (e.g., CVaR-style measures) to bound rare but catastrophic failures without relying on dense reward engineering.
-
-**My contribution** centers on the algorithmic design, convergence analysis, and theoretical justification of safety guarantees under tail-risk constraints.
-
-**Keywords / skills involved:** reinforcement learning theory, safety constraints, tail risk estimation, CVaR, risk-sensitive RL.
+An agent can meet an average cost budget and still incur large costs on rare occasions. BCPPO trains several networks to predict costs and uses a Bachelier formula to turn disagreement among them into a penalty during policy updates. Only the policy network is needed at deployment. Across 175 runs, none of the comparison methods achieved both a higher mean return and a lower mean conditional value at risk on any of the tasks.

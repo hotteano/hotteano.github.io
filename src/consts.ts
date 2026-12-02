@@ -9,7 +9,7 @@ export const SITE: Site = {
 
 export const HOME: Metadata = {
   TITLE: "Home",
-  DESCRIPTION: "Yanqiao Chen is an undergraduate in the SUSTech Turing Class, exploring learning theory, reinforcement learning, and agent systems.",
+  DESCRIPTION: "Yanqiao Chen’s academic homepage. Research in genetic programming, robot learning, and retrieval-augmented generation at SUSTech.",
 };
 
 export const BLOG: Metadata = {
@@ -19,7 +19,7 @@ export const BLOG: Metadata = {
 
 export const WORK: Metadata = {
   TITLE: "Research",
-  DESCRIPTION: "Research experience and ongoing work in learning theory, reinforcement learning, and agent systems.",
+  DESCRIPTION: "Publications, preprints, and ongoing research by Yanqiao Chen, with authors and abstracts.",
 };
 
 export const PROJECTS: Metadata = {

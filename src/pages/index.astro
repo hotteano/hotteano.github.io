@@ -2,9 +2,9 @@
 import Container from "@components/Container.astro";
 import PageLayout from "@layouts/PageLayout.astro";
 import GlassCard from "@components/GlassCard.astro";
+import PublicationList from "@components/PublicationList.astro";
 import { SITE, HOME, SOCIALS } from "@consts";
 import { Image } from "astro:assets";
-import { getCollection } from "astro:content";
 import avatarImage from "../assets/soci.png";
 import cppLogo from "../assets/cpp-logo-clipart-5.jpg";
 import javaLogo from "../assets/java.png";
@@ -19,7 +19,8 @@ const sections = [
   { id: "education", label: "Education" },
   { id: "research", label: "Research" },
   { id: "skills", label: "Skills" },
-  { id: "publications", label: "Preprints" },
+  { id: "publications", label: "Publications" },
+  { id: "service", label: "Academic Service" },
   { id: "awards", label: "Awards" },
   { id: "miscellaneous", label: "Miscellaneous" },
   { id: "contact", label: "Contact" },
@@ -60,10 +61,10 @@ const education = [
   },
   {
     period: "2024 - 2028",
-    role: "Undergraduate",
+    role: "B.Eng. in Computer Science and Technology",
     school: "Southern University of Science and Technology",
     description:
-      "Department of Computer Science and Engineering, Turing Class.",
+      "Member of the Turing Class in the Department of Computer Science and Engineering. Expected graduation in 2028.",
     dotClass: "bg-sky-500 ring-sky-500",
     badgeClass: "bg-sky-500/10 text-sky-600 dark:text-sky-400",
   },
@@ -71,30 +72,28 @@ const education = [
 
 const researchItems = [
   {
-    title: "Research Interests",
-    period: "Present",
-    role: "Focus Areas",
-    description:
-      "My research focuses on the theoretical foundations of learning and optimization. Current interests include: (1) spectral optimizers and optimization theory for deep neural networks; (2) theoretical analysis of genetic programming, with emphasis on generalization and runtime bounds; (3) reinforcement learning and world action models; and (4) agent systems, particularly context engineering and its underlying theory.",
-    tags: [
-      "Optimization Theory",
-      "Genetic Programming",
-      "Reinforcement Learning",
-      "Agent Systems",
-      "Context Engineering",
-    ],
-  },
-  {
     title: "SUSTech Theory of AI Lab",
     period: "2026",
     role: "Undergraduate Researcher",
     description:
-      "Working on theoretical analysis of randomised search heuristics and genetic programming under the supervision of Prof. Pietro Simone Oliveto, in collaboration with Mingxuan Yin. A full paper is being prepared for AAAI 2027, with an extended journal version planned for a venue such as IEEE TEVC.",
-    tags: [
-      "Randomised Search Heuristics",
-      "Genetic Programming",
-      "Runtime Analysis",
-    ],
+      "I work with Mingxuan Yin and my advisor, Prof. Pietro Simone Oliveto, on when genetic programs generalize beyond their training examples. Our paper on learning k-CNF formulas was accepted to the AAAI 2027 Main Technical Track. We are preparing an extended manuscript for ACM Transactions on Evolutionary Learning and Optimization.",
+    tags: ["Genetic Programming", "Generalization"],
+  },
+  {
+    title: "Human–Object Interaction",
+    period: "2026",
+    role: "Undergraduate Researcher",
+    description:
+      "I study human–object interaction in computer vision under the supervision of Prof. Feng Zheng.",
+    tags: ["Computer Vision", "Human–Object Interaction"],
+  },
+  {
+    title: "X Square Robot Hackathon",
+    period: "2026",
+    role: "Team Member",
+    description:
+      "At the hackathon in Shenzhen, my team developed an agentic system using WALL-OSS-1.0 and the Quanta X1 Pro robot.",
+    tags: ["Robot Learning", "Embodied AI"],
   },
   {
     title: "University of Wisconsin-Madison",
@@ -145,23 +144,26 @@ const knowledgeGroups = [
   },
 ];
 
-const preprints = (await getCollection("work", ({ data }) => Boolean(data.paperURL)))
-  .sort((a, b) => b.data.dateStart.getTime() - a.data.dateStart.getTime());
-
 const appointments = [
   {
-    period: "2026 Fall",
+    period: "Fall 2026",
     role: "Teaching Assistant",
-    org: "Data Structures and Algorithms Analysis (H), SUSTech",
+    org: "Data Structures and Algorithm Analysis, SUSTech",
     description:
       "Grading assignments and exam papers, and leading problem-solving sessions.",
   },
   {
-    period: "2025 - Present",
-    role: "Vice President",
+    period: "2025–2028",
+    role: "Vice President and Co-founder",
     org: "SUSTech Theoretical Computer Science Society",
+    url: "https://github.com/sustech-tcs",
     description:
       "Organizing lectures, workshops, and the translation of Boaz Barak's introduction to TCS.",
+  },
+  {
+    period: "2026",
+    role: "Conference Volunteer",
+    org: "China Computer Federation Standards Conference (CSC 2026)",
   },
 ];
 
@@ -169,14 +171,26 @@ const awards = [
   {
     icon: "🏆",
     year: "2025",
-    title: "Star of Academic Excellence Scholarship",
-    desc: "Outstanding academic performance in the 2024 academic year.",
+    title: "Academic Star Scholarship",
+    desc: "SUSTech · 7 of 775 (top 0.9%).",
   },
   {
     icon: "🏆",
-    year: "2025",
-    title: "Annual Outstanding Student Award",
-    desc: "Exceptional academic achievements and contributions to the university community.",
+    year: "2025 and 2026",
+    title: "Outstanding Student Scholarship",
+    desc: "Southern University of Science and Technology",
+  },
+  {
+    icon: "🏆",
+    year: "2026",
+    title: "Outstanding Volunteer Scholarship",
+    desc: "Southern University of Science and Technology",
+  },
+  {
+    icon: "🔬",
+    year: "2026",
+    title: "Guangdong Climbing Project",
+    desc: "Project member, Special Funds for the Cultivation of Guangdong College Students’ Scientific and Technological Innovation.",
   },
   {
     icon: "🥉",
@@ -187,16 +201,16 @@ const awards = [
 ];
 
 const courseGrades = [
-  { name: "Introduction to Computer Programming", grade: "A (95/100)" },
   {
-    name: "Data Structures and Algorithms Analysis (Honor)",
+    name: "Data Structures and Algorithm Analysis (Honors)",
     grade: "A (95/100)",
   },
-  { name: "Principles of Database (Honor)", grade: "A- (92/100)" },
-  { name: "Digital Logic", grade: "A- (90/100)" },
-  { name: "Computer Organization", grade: "A- (90/100)" },
-  { name: "Artificial Intelligence", grade: "A- (90/100)" },
   { name: "Algorithm Design and Analysis", grade: "A (93/100)" },
+  { name: "Principles of Database (Honors)", grade: "A- (92/100)" },
+  { name: "Computer Organization", grade: "A- (90/100)" },
+  { name: "Digital Logic", grade: "A- (90/100)" },
+  { name: "Introduction to Computer Programming", grade: "A (95/100)" },
+  { name: "Artificial Intelligence", grade: "A- (90/100)" },
   { name: "Introduction to Theory of Computation", grade: "A (93/100)" },
   { name: "Discrete Mathematics (Honor)", grade: "B (85/100)" },
   { name: "Introduction to Mathematical Logic", grade: "B+ (89/100)" },
@@ -270,11 +284,10 @@ const funFacts = [
               <p
                 class="text-lg text-black/60 dark:text-white/60 leading-relaxed"
               >
-                Undergraduate student in the Turing Class, Department of
-                Computer Science and Engineering, Southern University of Science
-                and Technology (SUSTech). My research lies at the intersection
-                of optimization theory, machine learning, and artificial
-                intelligence.
+                I’m an undergraduate in the Turing Class at Southern University
+                of Science and Technology (SUSTech). I study how genetic programs
+                learn Boolean functions and how learning algorithms can improve
+                robot policies and search systems.
               </p>
 
               <div class="flex flex-wrap gap-2">
@@ -297,10 +310,10 @@ const funFacts = [
                   Get in Touch
                 </a>
                 <a
-                  href="/work"
+                  href="#publications"
                   class="btn-glass magnetic-btn"
                 >
-                  View My Work
+                  View Publications
                 </a>
               </div>
             </div>
@@ -319,22 +332,16 @@ const funFacts = [
             class="space-y-4 text-black/60 dark:text-white/60 leading-relaxed"
           >
             <p>
-              I am currently an undergraduate student in the Turing Class at
-              SUSTech, majoring in Computer Science and Engineering. My academic
-              background combines rigorous training in algorithms, mathematics,
-              and machine learning, with a growing research focus on theoretical
-              aspects of optimization and intelligent systems.
+              I work on computational learning theory with Prof. Pietro Simone
+              Oliveto at the SUSTech Theory of AI Lab. I’m particularly interested
+              in what a training rule lets us prove about performance on unseen
+              examples.
             </p>
             <p>
-              I am particularly interested in understanding the theoretical
-              foundations that underpin modern AI systems, including
-              optimization dynamics in deep learning, the behavior of
-              evolutionary algorithms, decision-making in reinforcement
-              learning, and the design principles of agentic systems.
-            </p>
-            <p>
-              Please feel free to reach out if you are interested in my research
-              or would like to discuss related topics.
+              My other research includes vision-language-action models and
+              small-object detection with Prof. Qi Hao, and semantic reranking
+              with Prof. Yepang Liu. I also study tail risk in reinforcement
+              learning and human–object interaction.
             </p>
           </div>
         </section>
@@ -517,93 +524,34 @@ const funFacts = [
           </div>
         </section>
 
-        <!-- Preprints & Appointments -->
-        <section id="publications" class="animate scroll-mt-28 space-y-6">
-          <div class="grid md:grid-cols-2 gap-8">
-            <!-- Preprints -->
-            <div class="space-y-4">
-              <h2
-                class="section-title flex items-center gap-2"
-              >
-                <span
-                  class="animate-float inline-block"
-                  style="animation-delay: 1.2s;">📚</span
-                >
-                Preprints
-              </h2>
-              <div class="space-y-3">
-                {
-                  preprints.map(({ data }, index) => (
-                    <GlassCard
-                      class="animate hover-lift"
-                      style={`animation-delay: ${index * 100}ms`}
-                      padding="p-4"
-                    >
-                      <div class="flex flex-wrap items-center gap-2 mb-2">
-                        <span class="text-sm text-black/40 dark:text-white/40">
-                          {data.role}
-                        </span>
-                        {data.status && (
-                          <span class="px-2 py-0.5 rounded-full text-xs font-medium border backdrop-blur-sm bg-purple-500/10 text-purple-600 dark:text-purple-400 border-purple-500/20">
-                            {data.status}
-                          </span>
-                        )}
-                      </div>
-                      <h3 class="font-semibold text-black dark:text-white mb-2">
-                        <a href={data.paperURL} target="_blank" rel="noopener noreferrer" class="hover:underline underline-offset-4">
-                          {data.title ?? data.company}
-                        </a>
-                      </h3>
-                      {data.summary && (
-                        <p class="text-sm text-black/60 dark:text-white/70 mb-3">
-                          {data.summary}
-                        </p>
-                      )}
-                      <a href={data.paperURL} target="_blank" rel="noopener noreferrer" class="text-sm font-medium text-blue-600 dark:text-blue-400 hover:underline underline-offset-4">
-                        Read preprint <span aria-hidden="true">↗</span>
-                      </a>
-                    </GlassCard>
-                  ))
-                }
-              </div>
-            </div>
+        <!-- Publications -->
+        <section id="publications" class="scroll-mt-28 space-y-6">
+          <h2 class="section-title flex items-center gap-2">
+            <span class="animate-float inline-block" style="animation-delay: 1.2s;">📚</span>
+            Publications
+          </h2>
+          <PublicationList />
+        </section>
 
-            <!-- Appointments -->
-            <div class="space-y-4">
-              <h2
-                class="section-title flex items-center gap-2"
-              >
-                <span
-                  class="animate-float inline-block"
-                  style="animation-delay: 1.3s;">🏛️</span
-                >
-                Appointments
-              </h2>
-              <div class="space-y-3">
-                {
-                  appointments.map((app, index) => (
-                    <GlassCard
-                      class="animate hover-lift"
-                      style={`animation-delay: ${index * 100}ms`}
-                      padding="p-4"
-                    >
-                      <div class="text-sm text-black/40 dark:text-white/40 mb-1">
-                        {app.period}
-                      </div>
-                      <h3 class="font-bold text-black dark:text-white mb-1 text-gradient-subtle">
-                        {app.role}
-                      </h3>
-                      <p class="text-sm text-black/65 dark:text-white/75 mb-2">
-                        {app.org}
-                      </p>
-                      <p class="text-sm text-black/55 dark:text-white/65">
-                        {app.description}
-                      </p>
-                    </GlassCard>
-                  ))
-                }
-              </div>
-            </div>
+        <!-- Academic Service -->
+        <section id="service" class="animate space-y-6">
+          <h2 class="section-title flex items-center gap-2">
+            <span class="animate-float inline-block" style="animation-delay: 1.3s;">🏛️</span>
+            Academic Service & Leadership
+          </h2>
+          <div class="grid sm:grid-cols-2 gap-4">
+            {appointments.map((app) => (
+              <GlassCard padding="p-4">
+                <div class="text-sm text-black/55 dark:text-white/65 mb-1">{app.period}</div>
+                <h3 class="font-bold text-black dark:text-white mb-1 text-gradient-subtle">{app.role}</h3>
+                <p class="text-sm text-black/65 dark:text-white/75">
+                  {app.url
+                    ? <a href={app.url} class="underline underline-offset-4">{app.org}</a>
+                    : app.org}
+                </p>
+                {app.description && <p class="mt-2 text-sm text-black/55 dark:text-white/65">{app.description}</p>}
+              </GlassCard>
+            ))}
           </div>
         </section>
 
@@ -616,7 +564,7 @@ const funFacts = [
               class="animate-float inline-block"
               style="animation-delay: 2.1s;">🏆</span
             >
-            Honors & Awards
+            Honors, Awards & Funding
           </h2>
 
           <div class="grid md:grid-cols-2 gap-4">
@@ -637,11 +585,9 @@ const funFacts = [
                   >
                     3.83 / 4.0
                   </h3>
-                  <div
-                    class="grid grid-cols-2 md:grid-cols-4 gap-2 text-sm text-black/60 dark:text-white/60"
-                  >
+                  <div class="grid grid-cols-2 md:grid-cols-4 gap-2 text-sm text-black/60 dark:text-white/60">
                     <span>Fall 2024: 3.72</span>
-                    <span>Spring 2024: 3.91</span>
+                    <span>Spring 2025: 3.91</span>
                     <span>Fall 2025: 3.85</span>
                     <span>Spring 2026: 3.83</span>
                   </div>
@@ -706,9 +652,10 @@ const funFacts = [
                             >624/710</span>
                         </li>
                         <li>
-                          • TOEFL: <span
+                          • TOEFL iBT: <span
                             class="font-medium text-black dark:text-white"
-                            >To be taken in 2026</span>
+                            >5.5/6 (CEFR C1)</span>
+                          <span class="block">Reading 5 · Listening 6 · Writing 5 · Speaking 5</span>
                         </li>
                       </ul>
                     </div>

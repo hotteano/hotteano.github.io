@@ -1,12 +1,21 @@
 ---
-title: "Regularization for Vision-Language-Action Models"
-summary: "Investigating regularization in VLA training to improve learned policy behavior and robustness through principled motivation and empirical evaluation."
+title: "PermVLA: Factorization Order as a Regularizer for VLA Learning"
+summary: "Varying the order in which a robot policy learns to predict actions lets it learn more from each expert demonstration."
+authors:
+  - Yanqiao Chen
+  - Yuhan Rui
+  - Dongsheng Hou
+  - Zijie Nie
+  - Yutong Wan
+  - Qi Hao
+authorNote: "Yanqiao Chen, Yuhan Rui, and Dongsheng Hou contributed equally."
+citationYear: 2026
 featured: true
-company: "Individual Researcher"
-role: "First Author"
+company: "Southern University of Science and Technology"
+role: "Co-first Author"
 dateStart: "07/01/2026"
 dateEnd: "09/24/2026"
-status: "Under Preparation"
+status: "Preprint"
 paperURL: "https://arxiv.org/abs/2610.04659"
 contribution: "Method Design & Analysis"
 tags:
@@ -16,8 +25,4 @@ tags:
   - Imitation Learning
 ---
 
-First author of a regularization-based study of Vision-Language-Action (VLA) models, now available as a preprint on **arXiv**. The project introduces a regularization term into VLA training to improve the behavior and robustness of learned policies, with both a principled motivation and empirical evaluation.
-
-**My contribution** covers the method design, the theoretical motivation, and the experimental evaluation.
-
-**Keywords / skills involved:** vision-language-action models, robot learning, regularization, imitation learning, policy training.
+Vision-language-action policies usually learn to predict each action from the actions that precede it. In PermVLA, we keep the opening steps of an expert action sequence in order and vary which later actions the policy sees first. Each demonstration then supplies several prediction tasks for the same policy. At deployment, it predicts and executes actions chronologically. The approach improved task success on LIBERO, LIBERO-Plus, and CALVIN, and made the estimated likelihood of an action sequence more consistent across training orders.

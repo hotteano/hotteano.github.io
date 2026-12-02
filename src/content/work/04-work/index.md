@@ -1,13 +1,19 @@
 ---
-title: "Runtime Analysis of Genetic Programming"
-summary: "Analyzing runtime and generalisation in genetic programming and randomised search heuristics at the SUSTech Theory of AI Lab."
+title: "Generalization Bounds for Geometric Semantic Genetic Programming with Block Mutations on k-CNF Formulas"
+summary: "We identify k-CNF formulas on which single-base certification fails, then prove that a rule that checks progress on each training example can learn them in polynomial time for fixed k."
+authors:
+  - Yanqiao Chen
+  - Mingxuan Yin
+  - Pietro S. Oliveto
+authorNote: "Yanqiao Chen and Mingxuan Yin contributed equally. Pietro S. Oliveto is the corresponding author."
+citationYear: 2027
 featured: true
 company: "SUSTech Theory of AI Lab"
-role: "Undergraduate Researcher"
+role: "Co-First Author"
 dateStart: "03/01/2026"
 dateEnd: "Present"
-status: "Under Preparation"
-venue: "AAAI 2027"
+status: "Accepted"
+venue: "AAAI 2027 Main Technical Track"
 contribution: "Runtime Analysis & Proofs"
 tags:
   - Genetic Programming
@@ -16,8 +22,6 @@ tags:
   - Theoretical Computer Science
 ---
 
-I work on the theoretical analysis of randomised search heuristics and genetic programming, under the supervision of Prof. Pietro Simone Oliveto and in collaboration with Mingxuan Yin. The current direction focuses on runtime analysis and generalisation bounds, with a full paper targeting **AAAI 2027**.
+Under the uniform distribution, earlier analyses showed that block-mutation geometric semantic genetic programming can learn functions of a constant number of variables and conjunctions or disjunctions of any size. We ask whether those guarantees extend to $k$-CNF formulas, where each clause contains at most $k$ literals.
 
-**My contribution** includes deriving runtime bounds, formalising proof arguments, and exploring how algorithmic parameters affect generalisation in evolutionary search.
-
-**Keywords / skills involved:** probabilistic methods, drift theorems, runtime analysis, evolutionary algorithms, mathematical proofs.
+We construct a family of formulas on which algorithms that certify their final behavior using a single active base fail to generalize. This includes the base-resetting and long-period independent-base interpretations underlying the earlier PVBM and LPVBM guarantees. We then introduce a strict point-to-point acceptance rule that keeps progress approximately monotonic on each training example. For fixed $k$ and mutation blocks of size $|B| = k$, we prove that this rule learns any $k$-CNF formula to any desired inverse-polynomial generalization error in polynomial time. Experiments at practical problem sizes support the analysis.
